@@ -18,6 +18,9 @@ jobs:
         with:
           persist-credentials: false
       - run: node build.mjs --publish
+      - name: Check contributed YAML syntax
+        run: >-
+          ruby -rpsych -e 'Dir["dist/files/contributed/*.yaml"].each { |file| Psych.parse_stream(File.read(file), filename: file) }'
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         if: github.ref == 'refs/heads/main'
         with:

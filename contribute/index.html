@@ -178,14 +178,27 @@
             <div class="action-buttons">
               <button type="button" class="btn secondary" id="download-draft">
                 Export JSON</button
-              ><button type="submit" class="btn primary">Prepare review</button>
+              ><button type="submit" class="btn primary">Prepare pull request</button>
             </div>
             <p class="form-message" id="form-message" role="alert"></p>
+            <div id="review-output" hidden>
+              <p id="review-status" role="status" aria-live="polite"></p>
+              <p>Paste the file into GitHub, commit to a new branch or fork, and open a pull request.</p>
+              <p id="review-link"></p>
+              <details id="review-file">
+                <summary>Contribution file</summary>
+                <label class="field" for="review-json">JSON
+                  <textarea id="review-json" rows="8" readonly spellcheck="false"></textarea>
+                </label>
+                <button type="button" class="btn secondary" id="download-review">Download JSON</button>
+              </details>
+            </div>
           </section>
         </form>
       </div>
     </main>
     <script src="../data/catalog.js"></script>
+    <script src="../data/contributions.js"></script>
     <script src="editor.js"></script>
   </body>
 </html>

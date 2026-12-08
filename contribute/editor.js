@@ -7,6 +7,7 @@
   const drafts = new Map();
   let active;
   let durable = true;
+  let prepared = null;
 
   function blank() {
     return {
@@ -110,6 +111,15 @@
       : "Browser storage unavailable. Export JSON to keep this draft.";
   }
 
+  function clearPrepared() {
+    prepared = null;
+    field("review-output").hidden = true;
+    field("review-json").value = "";
+    field("review-link").replaceChildren();
+    field("review-status").textContent = "";
+    field("review-file").open = false;
+  }
+
   function collect() {
     const draft = drafts.get(active);
     for (const key of ["title", "summary", "author", "category", "validation"])
@@ -129,6 +139,7 @@
   }
 
   function paintSteps() {
+    clearPrepared();
     const steps = drafts.get(active).steps;
     const rows = steps.map((step, index) => {
       const row = document.createElement("div");
@@ -209,9 +220,31 @@
         .trim()
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "")
-        .slice(0, 70) || "protocol"
+        .slice(0, 70)
+        .replace(/^-|-$/g, "") || "protocol"
     );
+  }
+
+  function contribution(draft) {
+    return {
+      schema: "cubos-protocol-contribution/v1",
+      date: new Date().toISOString().slice(0, 10),
+      title: draft.title,
+      summary: draft.summary,
+      category: draft.category,
+      author: draft.author,
+      tags: [...draft.tags],
+      equipment: [...draft.equipment],
+      materials: [...draft.materials],
+      steps: draft.steps.map((step) => ({
+        title: step.title,
+        body: step.body,
+      })),
+      validation: draft.validation,
+      sourceUrl: draft.sourceUrl,
+      revision: draft.revision,
+      source: draft.source.split("\n"),
+    };
   }
 
   function download(name, text, type) {
@@ -256,35 +289,35 @@
       ).focus();
       return;
     }
-    const content = [
-      draft.title,
-      draft.summary,
-      "Author: " + (draft.author || "Unspecified"),
-      "Collection: " + draft.category,
-      "Tags: " + draft.tags.join(", "),
-      "Adapted from: " + (draft.sourceUrl || "Original method"),
-      "Source revision: " + (draft.revision || "Original method"),
-      "Equipment\n" + draft.equipment.join("\n"),
-      "Materials\n" + draft.materials.join("\n"),
-      "Method\n" +
-        draft.steps
-          .map((s, i) => i + 1 + ". " + s.title + "\n" + s.body)
-          .join("\n\n"),
-      "Validation\n" + (draft.validation || "Unreported"),
-      "CubOS YAML\n" + draft.source,
-    ].join("\n\n");
-    download(fileName(draft.title) + "-review.txt", content, "text/plain");
+    const payload = contribution(draft);
+    const json = JSON.stringify(payload, null, 2);
+    const basename = fileName(draft.title) + "-" + active.slice(0, 8) + ".json";
+    const submission = { json, basename };
+    prepared = submission;
+    const output = field("review-output");
+    field("review-json").value = json;
+    output.hidden = false;
     const link = document.createElement("a");
     link.href =
-      "https://github.com/Ursa-Laboratories/CubOS_Protocol_Library/issues/new?title=" +
-      encodeURIComponent("Protocol contribution: " + draft.title);
-    link.textContent = "Open a GitHub issue";
+      "https://github.com/Ursa-Laboratories/CubOS_Protocol_Library/new/main/contributions?filename=" +
+      encodeURIComponent(basename);
+    link.textContent = "Continue on GitHub";
     link.target = "_blank";
     link.rel = "noopener";
-    field("form-message").replaceChildren(
-      link,
-      " and attach the downloaded review file to submit your method publicly.",
-    );
+    field("review-link").replaceChildren(link);
+    field("form-message").textContent = "";
+    function showManualCopy() {
+      if (prepared !== submission) return;
+      field("review-file").open = true;
+      field("review-status").textContent = "Copy the contribution JSON below.";
+    }
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(json).then(() => {
+        if (prepared === submission) field("review-status").textContent = "Contribution copied.";
+      }, showManualCopy);
+    } else {
+      showManualCopy();
+    }
   }
 
   field("draft-select").addEventListener("change", (e) =>
@@ -296,6 +329,7 @@
   });
   field("protocol-form").addEventListener("input", (e) => {
     if (e.target.type === "file") return;
+    clearPrepared();
     collect();
     if (e.target.id === "title")
       field("draft-select").selectedOptions[0].text =
@@ -327,11 +361,15 @@
   field("import-draft").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    clearPrepared();
+    const target = active;
     try {
       const draft = JSON.parse(await file.text());
+      if (target !== active || e.target.files[0] !== file) return;
       if (!validDraft(draft)) throw Error();
       create({ ...blank(), ...draft });
     } catch {
+      if (target !== active || e.target.files[0] !== file) return;
       field("form-message").textContent =
         "Choose a JSON draft exported from this editor.";
     }
@@ -340,16 +378,19 @@
   field("source-file").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    clearPrepared();
     const target = active;
     try {
       const source = await file.text();
-      if (target !== active) return;
+      if (target !== active || e.target.files[0] !== file) return;
+      clearPrepared();
       drafts.get(active).sourceFile = file.name;
       field("source-text").value = source;
       field("file-name").textContent = file.name;
       collect();
       persist();
     } catch {
+      if (target !== active || e.target.files[0] !== file) return;
       field("form-message").textContent = "The file could not be read.";
     }
   });
@@ -360,6 +401,10 @@
       JSON.stringify(draft, null, 2),
       "application/json",
     );
+  });
+  field("download-review").addEventListener("click", () => {
+    if (!prepared) return;
+    download(prepared.basename, prepared.json, "application/json");
   });
   field("protocol-form").addEventListener("submit", prepareReview);
 
