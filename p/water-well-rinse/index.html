@@ -1,0 +1,589 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Water well rinse · CUB protocols</title><meta name="description" content="Rinses one plate well with water, flushes the pipette, and clears residual liquid before tip disposal."><link rel="canonical" href="https://protocols.ursalabs.ai/p/water-well-rinse/">
+    <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../library.css"><link rel="stylesheet" href="../../deck-view.css"><script src="../../deck-view.js" defer></script><script src="../../app.js" defer></script></head><body>
+    <a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
+    <a class="identity" href="../../" aria-label="Ursa Protocols home"><img src="../../assets/ursa-wordmark.svg" alt="Ursa" width="81" height="26"><span>Protocols</span></a>
+    <nav aria-label="Main navigation"><a class="library-nav" href="../../">Library</a><a class="btn primary" href="../../contribute/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Contribute</a></nav>
+  </div></header><main id="main" class="shell detail" data-protocol="water-well-rinse" data-revision="6e5cffe"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Library</a><span>/</span><a href="../../?category=Liquid%20handling">Liquid handling</a></nav>
+    <div class="detail-head"><div><p class="kind">Liquid handling</p><h1>Water well rinse</h1><p class="intro">Rinses one plate well with water, flushes the pipette, and clears residual liquid before tip disposal.</p><div class="byline">Ursa Labs <span>·</span> <span>Source snapshot date: November 22, 2026</span></div></div><div aria-hidden="true" class="diagram plate"><div class="glyph"><i></i><i></i><i></i></div></div></div>
+    <div class="detail-actions"><a class="btn primary" href="../../files/well_rinse_water.yaml" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download protocol</a><button class="save btn secondary" type="button" data-save="water-well-rinse" data-title="Water well rinse"
+    aria-label="Save Water well rinse" aria-pressed="false" title="Save protocol"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Save protocol</span></button><button id="share" class="btn secondary"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 16H4V4h12v1"/></svg>Copy link</button><a class="textlink" href="../../contribute/?from=water-well-rinse">Adapt protocol</a></div>
+    <section class="protocol-setup" aria-labelledby="setup-heading" id="setup">
+    <h2 id="setup-heading">Protocol setup</h2>
+    <div class="protocol-setup-grid">
+      <section class="setup-files" aria-labelledby="config-files-heading"><h3 id="config-files-heading">Configuration files</h3>
+        <ul class="yaml-files"><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Gantry YAML</h4>
+        <a href="../../files/setup/configs/gantry/cub_xl_panda_pipetting_mock.yaml" download aria-label="Download Gantry YAML">Download</a></div>
+      <details><summary title="View YAML"><code>cub_xl_panda_pipetting_mock.yaml</code></summary>
+        <pre tabindex="0" aria-label="Gantry YAML contents"><code># MOCK-ONLY companion to gantry/cub_xl_panda_home_origin_full.yaml, for
+# running real (non-camera) pipette motion -- pick_up_tip / transfer /
+# drop_tip -- against the PANDA-BEAR-imported labware identities in MOCK
+# mode. Do NOT use this file to drive real hardware.
+#
+# Why this file exists (recovery-blocker, discovered building Feature 08's
+# acceptance harness): cub_xl_panda_home_origin_full.yaml + deck/
+# panda_imported_deck.yaml pass validate_setup today ONLY because
+# protocol/panda/position_tour.yaml exclusively uses the zero-offset
+# `camera` instrument and never descends past the gantry's absolute
+# `safe_z` (see position_tour.yaml's header: &quot;hover-only... not a working
+# protocol&quot;). The instant a protocol uses the real `pipette` instrument
+# (mandatory for pick_up_tip/transfer/drop_tip -- see
+# cubos.protocol_engine.commands.pipette._get_pipette, which hardcodes the
+# instrument key &quot;pipette&quot;), bounds validation
+# (cubos.validation.bounds.validate_protocol_motion_bounds:
+# `gz = target.z + instrument.depth + tip_extension`) fails unconditionally:
+#
+#   1. `cnc.safe_z: -5.0` (inter-labware travel height) plus the pipette's
+#      calibrated `depth: 100.0` alone already produces gantry z=95.0,
+#      violating `working_volume.z_max: 0.0` by 95mm -- independent of any
+#      deck coordinate, since safe_z travel happens for every command.
+#   2. Once a tip is attached (`tip_length: 59.3` from tip_rack), every
+#      subsequent action adds another 59.3mm on top.
+#
+# panda_imported_deck.yaml's own coordinates are -- by explicit, tested
+# design (see cubos.tools.panda_bear_import.conversion.to_gantry's
+# docstring) -- already-converted CubOS gantry-frame values meant to be
+# visited by a ZERO-OFFSET instrument, not raw PANDA-BEAR tool-point
+# targets a real, non-zero-offset instrument could resolve without
+# double-applying the offset. Reconciling that (so real hardware can drive
+# `pipette`/`potentiostat` against the imported deck) is out of scope here
+# -- it requires either re-deriving the importer's coordinate convention
+# (cubos/tools/panda_bear_import/build.py, currently covered by ~15
+# dedicated, deliberately-passing tests asserting the converted-value
+# semantics) or physically re-measuring `cnc.safe_z` / tool depths against
+# real PANDA hardware. Recorded here as a documented, unresolved recovery
+# blocker for real-hardware PANDA pipetting bring-up -- see
+# docs/panda-cub-quickstart.md.
+#
+# This file unblocks OFFLINE/MOCK acceptance of Feature 08's fluid/tip-state
+# tracking (the actual mission bar) without touching the committed,
+# generated, importer-produced trio: it keeps every instrument's calibrated
+# offset_x/offset_y/depth from cub_xl_panda_home_origin_full.yaml verbatim,
+# and only deepens the Z envelope so pipette-frame arithmetic clears:
+#
+#   - `cnc.safe_z: -170.0` satisfies `safe_z + depth(100) &lt;= z_max(0)` bare
+#     and `safe_z + depth + tip(59.3) = -10.7 &lt;= 0` with a tip attached,
+#     while staying inside `working_volume` itself (gantry/yaml_schema.py
+#     validates safe_z against working_volume directly, independent of the
+#     depth arithmetic).
+#   - `working_volume.z_min: -250.0` (real machine: -85.0) exists solely so
+#     safe_z=-170 and the mock deck's placeholder Z targets fit; it is NOT
+#     a real machine limit.
+#   - `factory_z_travel_mm: 250.0` / `max_travel_z: 250.0` follow the
+#     schema rule `factory_z_travel_mm &gt;= z_max - z_min`; equally NOT real.
+#
+# Paired with deck/panda_imported_deck_pipetting_mock.yaml (same labware
+# identities/roles/solutions/capacities as the real import; only the
+# pipette-frame Z coordinates differ, chosen to satisfy the same
+# `+depth[+tip_extension]` arithmetic for pick_up_tip/transfer/drop_tip).
+
+cnc:
+  default_feed_rate_mm_min: 3000.0
+  factory_z_travel_mm: 250.0
+  safe_z: -170.0
+  y_axis_motion: head
+gantry_type: cub_xl
+grbl_settings:
+  dir_invert_mask: 1
+  homing_dir_mask: 0
+  homing_enable: true
+  max_travel_x: 401.0
+  max_travel_y: 301.0
+  max_travel_z: 250.0
+  status_report: 0
+  steps_per_mm_x: 400.0
+  steps_per_mm_y: 400.0
+  steps_per_mm_z: 400.0
+instruments:
+  camera:
+    depth: 0.0
+    offline: true
+    offset_x: 0.0
+    offset_y: 0.0
+    type: camera
+    vendor: mount_only
+  pipette:
+    depth: 100.0
+    offline: true
+    offset_x: 115.9
+    offset_y: 6.1
+    pipette_model: p300_single_gen2
+    port: ''
+    type: pipette
+    vendor: opentrons
+  potentiostat:
+    channel: 0
+    depth: 100.0
+    offline: true
+    offset_x: -56.7
+    offset_y: 3.8
+    port: ''
+    type: potentiostat
+    vendor: admiral
+  vial_capper_decapper:
+    capture_retries: 2
+    capture_settle_s: 1.0
+    depth: 61.5
+    engage_depth_mm: -15.0
+    offline: true
+    offset_x: 62.9
+    offset_y: 5.1
+    port: ''
+    type: capper
+    vendor: pawduino
+origin_policy: home_origin
+serial_port: /dev/ttyUSB0
+working_volume:
+  x_max: 0.0
+  x_min: -401.0
+  y_max: 0.0
+  y_min: -301.0
+  z_max: 0.0
+  z_min: -250.0
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/gantry/cub_xl_panda_pipetting_mock.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Deck YAML</h4>
+        <a href="../../files/setup/configs/deck/panda_imported_deck_pipetting_mock.yaml" download aria-label="Download Deck YAML">Download</a></div>
+      <details><summary title="View YAML"><code>panda_imported_deck_pipetting_mock.yaml</code></summary>
+        <pre tabindex="0" aria-label="Deck YAML contents"><code># MOCK-ONLY companion to deck/panda_imported_deck.yaml, for running real
+# `pipette`-instrument motion (pick_up_tip / transfer / drop_tip) against
+# the PANDA-BEAR-imported labware identities in MOCK mode. Do NOT use this
+# file to drive real hardware -- see gantry/cub_xl_panda_pipetting_mock.yaml
+# for the full explanation of why panda_imported_deck.yaml itself cannot
+# satisfy bounds validation for any non-camera instrument today.
+#
+# Every field is identical to deck/panda_imported_deck.yaml (same labware
+# keys, roles, solutions, capacities, calibration shape, X/Y coordinates --
+# the pipette's offset_x/offset_y are small relative to the 401x301mm
+# working volume, so X/Y bounds hold for the vials/tip rack/disposal either
+# way) EXCEPT (a) ito_pama_plate's calibration X, moved from -356.5 to
+# -240.0 because `gantry_x = -356.5 - offset_x(115.9) = -472.4` falls
+# outside working_volume x_min=-401.0 (the same double-offset blocker
+# documented in the gantry mock's header, in X form), and (b) the
+# pipette-frame Z values (vial `location.z`, well-plate/tip-rack `calibration.a1.z`,
+# tip-rack `pickup_z`/`drop_z`, tip-disposal `location.z` /
+# `slots.discard.location.z`), which are replaced with placeholder values
+# chosen so `gantry_z = target_z + pipette.depth(100.0) [+ tip_extension
+# (59.3, tip_rack.tip_length)]` lands inside working_volume [-85, 0] for
+# both tip_rack (pickup happens before any tip is attached) and every
+# other pipette-frame target (touched only after tip pickup in these
+# protocols, so tip_extension always applies), while also sitting at or
+# below the gantry's safe_z (-170.0; protocol-semantics rule: every
+# resolved action Z must satisfy z &lt;= safe_z): -180.0 for tip_rack, -200.0
+# for everything else. `e1` (electrode-frame; never targeted by the
+# `pipette` instrument) is left untouched. These Z values are NOT measured
+# from real PANDA-BEAR hardware -- panda_import_report.json's real
+# conflict/warning data is untouched by this file.
+#
+# panda_initial_fluids.yaml (unchanged, real production-imported volumes/
+# compositions) seeds against this deck exactly as it does against
+# deck/panda_imported_deck.yaml -- labware keys and capacities are
+# byte-identical, so fluid-state tracking here exercises the real imported
+# data, only motion bounds differ.
+
+labware:
+  e1:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -361.0
+      y: -275.8
+      z: -13.0
+    name: e1
+    role: process
+    solution: ebath
+    type: vial
+    working_volume_ul: 20000.0
+  ito_pama_plate:
+    calibration:
+      a1:
+        x: -240.0
+        y: -188.1
+        z: -200.0
+      a2:
+        x: -240.0
+        y: -203.1
+    capacity_ul: 700.0
+    columns: 4
+    name: ito_pama_plate
+    rows: 3
+    type: well_plate
+    working_volume_ul: 700.0
+    x_offset: 15.0
+    y_offset: 15.0
+  s1:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -7.0
+      z: -200.0
+    name: s1
+    role: stock
+    solution: water
+    type: vial
+    working_volume_ul: 20000.0
+  s2:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -40.0
+      z: -200.0
+    name: s2
+    role: stock
+    solution: dmfc
+    type: vial
+    working_volume_ul: 20000.0
+  s3:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -73.0
+      z: -200.0
+    name: s3
+    role: stock
+    solution: electrolyte
+    type: vial
+    working_volume_ul: 20000.0
+  s4:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -106.0
+      z: -200.0
+    name: s4
+    role: stock
+    solution: dmf
+    type: vial
+    working_volume_ul: 20000.0
+  s5:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -139.0
+      z: -200.0
+    name: s5
+    role: stock
+    solution: dmf
+    type: vial
+    working_volume_ul: 20000.0
+  s6:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -172.0
+      z: -200.0
+    name: s6
+    role: stock
+    solution: acn
+    type: vial
+    working_volume_ul: 20000.0
+  tip_disposal:
+    location:
+      x: -188.0
+      y: -183.4
+      z: -200.0
+    name: tip_disposal
+    slots:
+      discard:
+        description: Tiprack drop_coordinates, converted to gantry frame.
+        location:
+          x: -188.0
+          y: -183.4
+          z: -200.0
+        supported_labware_types:
+        - pipette_tip
+    type: tip_disposal
+  tip_rack:
+    calibration:
+      a1:
+        x: -229.0
+        y: -12.4
+        z: -180.0
+      a2:
+        x: -229.0
+        y: -21.4
+    columns: 12
+    drop_z: -180.0
+    name: tip_rack
+    pickup_z: -180.0
+    rows: 2
+    tip_length: 59.3
+    type: tip_rack
+    x_offset: 9.0
+    y_offset: 9.0
+  w1:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -205.0
+      z: -200.0
+    name: w1
+    role: waste
+    solution: wastedmfc
+    type: vial
+    working_volume_ul: 20000.0
+  w2:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -238.0
+      z: -200.0
+    name: w2
+    role: waste
+    solution: waste
+    type: vial
+    working_volume_ul: 20000.0
+  w3:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -271.0
+      z: -200.0
+    name: w3
+    role: waste
+    solution: waste
+    type: vial
+    working_volume_ul: 20000.0
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/deck/panda_imported_deck_pipetting_mock.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Protocol YAML</h4>
+        <a href="../../files/well_rinse_water.yaml" download aria-label="Download Protocol YAML">Download</a></div>
+      <details><summary title="View YAML"><code>well_rinse_water.yaml</code></summary>
+        <pre tabindex="0" aria-label="Protocol YAML contents"><code># Water-substitution port of PANDA-BEAR's well-rinse pipetting shape onto
+# CubOS Feature 05 compound commands (rinse_well / flush_pipette /
+# clear_well), targeting the imported ITO-PAMA plate, well A1.
+#
+# This is a WORKFLOW-SHAPE port, not a literal translation: fc_cv_protocol.py
+# and ca_test_protocol.py (the exact production sources for experiments
+# 1-84) are unreachable from this machine -- they live only on the offline
+# PANDA-BEAR machine (~/github/PANDA-BEAR) -- so they are not read or
+# reconstructed from their names. Instead this ports the reachable,
+# documented primitive that implements the same rinse shape:
+# panda_lib.actions.pipetting.rinse_well
+# (PANDA-BEAR src/panda_lib/actions/pipetting.py:533-593): each of `count`
+# cycles fills the target well from a solution-selected stock vial with
+# `vol` uL (line 575-580: `_forward_pipette_v3(volume=vol,
+# src_vessel=sol_name, ...)`, `sol_name`/`vol` resolved via automatic
+# solution selection, not a hardcoded vial), then removes the same `vol` uL
+# to an automatically-selected waste vial (line 583-591:
+# `_forward_pipette_v3(volume=vol, src_vessel=instructions.well,
+# dst_vessel=waste_selector(&quot;waste&quot;, instructions.rinse_vol), ...)`). No mix
+# step. CubOS's `rinse_well` command (packages/core/src/cubos/protocol_engine
+# /commands/pipette.py) is a direct port of that same fill/remove-by-cycle
+# shape, generalized to name the stock solution instead of a hardcoded vial
+# ID, with `mix_repetitions=0` (the default here) matching pipetting.py's
+# no-mix rinse.
+#
+# The surrounding pick-tip -&gt; rinse -&gt; flush -&gt; clear-residual -&gt; drop-tip
+# order is corroborated by the two named production protocols read locally
+# (read-only, never imported):
+#   - PANDA-BEAR panda_experiment_protocols/dmfc_cv_protocol.py:102-105 picks
+#     a tip before any liquid handling (`if not toolkit.pipette.has_tip:
+#     replace_tip(...)`; CubOS's semantics validator requires the slot to be
+#     explicit, hence tip_rack.A2 -- A1 is used by
+#     vial_transfer_acceptance.yaml, so the two protocols can share one
+#     durable tip-state session without a re-pick conflict); its LIVE
+#     (non-dead-code) rinse loop at lines
+#     203-218 fills the well from a named solution then empties it to waste,
+#     3x, matching rinse_well's cycle shape (cycles=3 here).
+#   - PANDA-BEAR panda_experiment_protocols/pama_ca_drying_protocol.py
+#     contains an equivalent 3x DMF/ACN/IPA rinse-loop block at lines
+#     227-312, but it lives inside `pama_deposition()`, which is DEAD CODE:
+#     `pama_ca_drying()` (lines 43-64) only calls `pama_contact_angle()`,
+#     never `pama_deposition()` (its call is commented out at line 58). Cited
+#     here only as corroborating shape evidence, not as an executed path in
+#     the current source tree.
+#   - Both protocols perform a &quot;flush the pipette tip&quot; transfer of a named
+#     solution straight to waste immediately after well dispensing/rinsing
+#     (pama_ca_drying_protocol.py:159-164, dmfc_cv_protocol.py:122-127) --
+#     the same shape as CubOS's `flush_pipette` (pipetting.py:596-641 is the
+#     PANDA-BEAR analogue: `flush_volume=200.0` uL, `flush_count=1` default,
+#     matched here).
+#   - Both protocols follow each rinse with a residual-clearing pipette
+#     action against the well (`clear_well_res` = `_pipette_action` alias,
+#     e.g. pama_ca_drying_protocol.py:217-222/249-254, dmfc_cv_protocol.py:
+#     189-194/220-226, desired_volume=200 each time) -- the same shape as
+#     CubOS's dedicated `clear_well` command (pipette.py:1267-1332), used
+#     here as the final step before dropping the tip.
+#
+# Water substitution: production rinses with dmf/acn/ipa via named-solution
+# automatic stock selection. This port substitutes &quot;water&quot; everywhere (the
+# only solution reliably present locally, seeded on s1 by the PANDA-BEAR
+# production snapshot import) -- same automatic-selection mechanism
+# (role=stock/role=waste, cubos.protocol_engine.commands._liquid_selection),
+# different solvent identity. `rinse_well`/`flush_pipette`/`clear_well` all
+# omit `source`/`waste` here so the deck resolves them automatically:
+# solution=water resolves to s1 (the only role=stock vial with solution:
+# water); waste resolves to w1 (first alphabetically among w1/w2/w3 with
+# working-volume headroom -- see _liquid_selection.py's documented
+# sorted(deck.volume_labware) selection order).
+#
+# Because this simulation's transfers are exact (no correction-factor
+# rounding, unlike PANDA-BEAR's viscosity-corrected `_pipette_action`), the
+# final rinse cycle's removal already drains the well to exactly 0 uL, so
+# `clear_well` is a documented no-op here (see its docstring: &quot;A no-op...
+# when the computed removal volume is at or below zero&quot;). Kept in the
+# protocol to preserve the production step shape/order and its safety-net
+# role on real hardware, where residual liquid is physically possible.
+#
+# Run in mock mode (uses the *_pipetting_mock gantry/deck pair -- the
+# generated cub_xl_panda_home_origin_full.yaml + panda_imported_deck.yaml
+# trio cannot pass bounds validation for any real `pipette` motion; see
+# gantry/cub_xl_panda_pipetting_mock.yaml's header for the documented
+# blocker):
+#   PYTHONPATH=packages/core/src .venv/bin/python -m cubos.tools.run_protocol \
+#     --mock \
+#     --database /tmp/panda-well-rinse.db \
+#     --initial-fluids packages/core/configs/deck/panda_initial_fluids.yaml \
+#     packages/core/configs/gantry/cub_xl_panda_pipetting_mock.yaml \
+#     packages/core/configs/deck/panda_imported_deck_pipetting_mock.yaml \
+#     packages/core/configs/protocol/panda/well_rinse_water.yaml
+
+protocol:
+  - home:
+
+  - pick_up_tip:
+      position: tip_rack.A2
+
+  - rinse_well:
+      well: ito_pama_plate.A1
+      volume_ul: 200.0
+      cycles: 3
+      solution: water
+
+  - flush_pipette:
+      volume_ul: 200.0
+      cycles: 1
+      solution: water
+
+  - clear_well:
+      well: ito_pama_plate.A1
+      solution: water
+
+  - drop_tip:
+      position: tip_disposal.discard
+
+  - home:
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/well_rinse_water.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Initial fluids YAML</h4>
+        <a href="../../files/setup/configs/deck/panda_initial_fluids.yaml" download aria-label="Download Initial fluids YAML">Download</a></div>
+      <details><summary title="View YAML"><code>panda_initial_fluids.yaml</code></summary>
+        <pre tabindex="0" aria-label="Initial fluids YAML contents"><code># GENERATED FILE -- do not hand-edit. See panda_imported_deck.yaml's header.
+#
+# Seeded from surviving PANDA-BEAR vials' recorded volume + contents.
+# A few production rows have a contents JSON that doesn't sum to their
+# own volume column; those are rescaled proportionally to match volume_ul
+# and flagged as a `vial_contents_volume_mismatch` warning in the
+# conflict report (cubos.data.fluid_state.load_initial_fluids requires
+# composition to sum exactly to volume_ul).
+
+fluids:
+  e1:
+    composition:
+      ebath: 15000.0
+    volume_ul: 15000.0
+  s1:
+    composition:
+      water: 6500.0
+    volume_ul: 6500.0
+  s2:
+    composition:
+      dmfc: 2500.0
+    volume_ul: 2500.0
+  s3:
+    composition:
+      electrolyte: 4242.0
+    volume_ul: 4242.0
+  s4:
+    composition: {}
+    volume_ul: 0.0
+  s5:
+    composition:
+      dmf: 14400.0
+    volume_ul: 14400.0
+  s6:
+    composition:
+      acn: 2100.0
+    volume_ul: 2100.0
+  w1:
+    composition:
+      dmfc: 3600.0
+    volume_ul: 3600.0
+  w2:
+    composition:
+      acn: 6300.0
+      dmf: 13500.0
+    volume_ul: 19800.0
+  w3:
+    composition:
+      acn: 3600.0
+      dmf: 8100.0
+    volume_ul: 11700.0
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/deck/panda_initial_fluids.yaml">Pinned source on GitHub</a></details>
+    </li></ul>
+      </section>
+      <div class="setup-visual"><section class="deck-view" aria-labelledby="deck-title" id="deck">
+    <header class="dv-head"><h3 id="deck-title">Deck layout</h3><span>Top view</span></header>
+    <svg class="dv-map" viewBox="0 0 504.31 391" role="group" aria-labelledby="dv-title dv-desc">
+      <title id="dv-title">Deck layout in millimetres</title><desc id="dv-desc">The gantry working area and 13 labware groups, shown at their configured XY coordinates. Diamonds mark protocol targets.</desc>
+      <rect class="dv-envelope" x="45" y="27" width="434.31" height="326"/>
+    <g class="dv-grid" aria-hidden="true"><path d="M46.08 353V27"/><text x="46.08" y="369" text-anchor="middle">-400</text><path d="M154.39 353V27"/><text x="154.39" y="369" text-anchor="middle">-300</text><path d="M262.69 353V27"/><text x="262.69" y="369" text-anchor="middle">-200</text><path d="M371 353V27"/><text x="371" y="369" text-anchor="middle">-100</text><path d="M479.31 353V27"/><text x="479.31" y="369" text-anchor="middle">0</text><path d="M45 351.92H479.31"/><text x="38" y="355.92" text-anchor="end">-300</text><path d="M45 243.61H479.31"/><text x="38" y="247.61" text-anchor="end">-200</text><path d="M45 135.31H479.31"/><text x="38" y="139.31" text-anchor="end">-100</text><path d="M45 27H479.31"/><text x="38" y="31" text-anchor="end">0</text>
+    <text x="262.15" y="390" text-anchor="middle">X (mm)</text>
+    <text x="8" y="17">Y (mm)</text></g><g class="dv-item dv-vial" data-dv-item="0" tabindex="0" role="button" aria-label="Inspect E1 · process vial"><title>E1 · process vial</title>
+    <circle cx="88.32" cy="325.71" r="4.7"><title>location · X -361 mm · Y -275.8 mm</title></circle><text x="96.32" y="329.71" text-anchor="start">E1</text></g><g class="dv-item dv-plate" data-dv-item="1" tabindex="0" role="button" aria-label="Inspect ITO-PAMA plate"><title>ITO-PAMA plate</title>
+    <rect class="dv-group" x="182.88" y="226.72" width="40.49" height="56.74" rx="3"/><circle cx="219.37" cy="230.72" r="2.7"><title>A1 · X -240 mm · Y -188.1 mm</title></circle><circle cx="219.37" cy="246.97" r="2.7"><title>A2 · X -240 mm · Y -203.1 mm</title></circle><circle cx="219.37" cy="263.21" r="2.7"><title>A3 · X -240 mm · Y -218.1 mm</title></circle><circle cx="219.37" cy="279.46" r="2.7"><title>A4 · X -240 mm · Y -233.1 mm</title></circle><circle cx="203.13" cy="230.72" r="2.7"><title>B1 · X -255 mm · Y -188.1 mm</title></circle><circle cx="203.13" cy="246.97" r="2.7"><title>B2 · X -255 mm · Y -203.1 mm</title></circle><circle cx="203.13" cy="263.21" r="2.7"><title>B3 · X -255 mm · Y -218.1 mm</title></circle><circle cx="203.13" cy="279.46" r="2.7"><title>B4 · X -255 mm · Y -233.1 mm</title></circle><circle cx="186.88" cy="230.72" r="2.7"><title>C1 · X -270 mm · Y -188.1 mm</title></circle><circle cx="186.88" cy="246.97" r="2.7"><title>C2 · X -270 mm · Y -203.1 mm</title></circle><circle cx="186.88" cy="263.21" r="2.7"><title>C3 · X -270 mm · Y -218.1 mm</title></circle><circle cx="186.88" cy="279.46" r="2.7"><title>C4 · X -270 mm · Y -233.1 mm</title></circle><text x="203.13" y="221.72" text-anchor="middle">ITO-PAMA plate</text></g><g class="dv-item dv-vial" data-dv-item="2" tabindex="0" role="button" aria-label="Inspect S1 · stock vial"><title>S1 · stock vial</title>
+    <circle cx="335.26" cy="34.58" r="4.7"><title>location · X -133 mm · Y -7 mm</title></circle><text x="343.26" y="38.58" text-anchor="start">S1</text></g><g class="dv-item dv-vial" data-dv-item="3" tabindex="0" role="button" aria-label="Inspect S2 · stock vial"><title>S2 · stock vial</title>
+    <circle cx="335.26" cy="70.32" r="4.7"><title>location · X -133 mm · Y -40 mm</title></circle><text x="343.26" y="74.32" text-anchor="start">S2</text></g><g class="dv-item dv-vial" data-dv-item="4" tabindex="0" role="button" aria-label="Inspect S3 · stock vial"><title>S3 · stock vial</title>
+    <circle cx="335.26" cy="106.06" r="4.7"><title>location · X -133 mm · Y -73 mm</title></circle><text x="343.26" y="110.06" text-anchor="start">S3</text></g><g class="dv-item dv-vial" data-dv-item="5" tabindex="0" role="button" aria-label="Inspect S4 · stock vial"><title>S4 · stock vial</title>
+    <circle cx="335.26" cy="141.8" r="4.7"><title>location · X -133 mm · Y -106 mm</title></circle><text x="343.26" y="145.8" text-anchor="start">S4</text></g><g class="dv-item dv-vial" data-dv-item="6" tabindex="0" role="button" aria-label="Inspect S5 · stock vial"><title>S5 · stock vial</title>
+    <circle cx="335.26" cy="177.54" r="4.7"><title>location · X -133 mm · Y -139 mm</title></circle><text x="343.26" y="181.54" text-anchor="start">S5</text></g><g class="dv-item dv-vial" data-dv-item="7" tabindex="0" role="button" aria-label="Inspect S6 · stock vial"><title>S6 · stock vial</title>
+    <circle cx="335.26" cy="213.29" r="4.7"><title>location · X -133 mm · Y -172 mm</title></circle><text x="343.26" y="217.29" text-anchor="start">S6</text></g><g class="dv-item dv-disposal" data-dv-item="8" tabindex="0" role="button" aria-label="Inspect Tip disposal"><title>Tip disposal</title>
+    <circle cx="275.69" cy="225.63" r="4.7"><title>discard · X -188 mm · Y -183.4 mm</title></circle><text x="283.69" y="229.63" text-anchor="start">Tip disposal</text></g><g class="dv-item dv-tips" data-dv-item="9" tabindex="0" role="button" aria-label="Inspect Tip rack"><title>Tip rack</title>
+    <rect class="dv-group" x="217.54" y="36.43" width="17.75" height="115.22" rx="3"/><circle cx="231.29" cy="40.43" r="2.7"><title>A1 · X -229 mm · Y -12.4 mm</title></circle><circle cx="231.29" cy="50.18" r="2.7"><title>A2 · X -229 mm · Y -21.4 mm</title></circle><circle cx="231.29" cy="59.92" r="2.7"><title>A3 · X -229 mm · Y -30.4 mm</title></circle><circle cx="231.29" cy="69.67" r="2.7"><title>A4 · X -229 mm · Y -39.4 mm</title></circle><circle cx="231.29" cy="79.42" r="2.7"><title>A5 · X -229 mm · Y -48.4 mm</title></circle><circle cx="231.29" cy="89.17" r="2.7"><title>A6 · X -229 mm · Y -57.4 mm</title></circle><circle cx="231.29" cy="98.91" r="2.7"><title>A7 · X -229 mm · Y -66.4 mm</title></circle><circle cx="231.29" cy="108.66" r="2.7"><title>A8 · X -229 mm · Y -75.4 mm</title></circle><circle cx="231.29" cy="118.41" r="2.7"><title>A9 · X -229 mm · Y -84.4 mm</title></circle><circle cx="231.29" cy="128.16" r="2.7"><title>A10 · X -229 mm · Y -93.4 mm</title></circle><circle cx="231.29" cy="137.9" r="2.7"><title>A11 · X -229 mm · Y -102.4 mm</title></circle><circle cx="231.29" cy="147.65" r="2.7"><title>A12 · X -229 mm · Y -111.4 mm</title></circle><circle cx="221.54" cy="40.43" r="2.7"><title>B1 · X -238 mm · Y -12.4 mm</title></circle><circle cx="221.54" cy="50.18" r="2.7"><title>B2 · X -238 mm · Y -21.4 mm</title></circle><circle cx="221.54" cy="59.92" r="2.7"><title>B3 · X -238 mm · Y -30.4 mm</title></circle><circle cx="221.54" cy="69.67" r="2.7"><title>B4 · X -238 mm · Y -39.4 mm</title></circle><circle cx="221.54" cy="79.42" r="2.7"><title>B5 · X -238 mm · Y -48.4 mm</title></circle><circle cx="221.54" cy="89.17" r="2.7"><title>B6 · X -238 mm · Y -57.4 mm</title></circle><circle cx="221.54" cy="98.91" r="2.7"><title>B7 · X -238 mm · Y -66.4 mm</title></circle><circle cx="221.54" cy="108.66" r="2.7"><title>B8 · X -238 mm · Y -75.4 mm</title></circle><circle cx="221.54" cy="118.41" r="2.7"><title>B9 · X -238 mm · Y -84.4 mm</title></circle><circle cx="221.54" cy="128.16" r="2.7"><title>B10 · X -238 mm · Y -93.4 mm</title></circle><circle cx="221.54" cy="137.9" r="2.7"><title>B11 · X -238 mm · Y -102.4 mm</title></circle><circle cx="221.54" cy="147.65" r="2.7"><title>B12 · X -238 mm · Y -111.4 mm</title></circle><text x="226.41" y="31.43" text-anchor="middle">Tip rack</text></g><g class="dv-item dv-vial" data-dv-item="10" tabindex="0" role="button" aria-label="Inspect W1 · waste vial"><title>W1 · waste vial</title>
+    <circle cx="335.26" cy="249.03" r="4.7"><title>location · X -133 mm · Y -205 mm</title></circle><text x="343.26" y="253.03" text-anchor="start">W1</text></g><g class="dv-item dv-vial" data-dv-item="11" tabindex="0" role="button" aria-label="Inspect W2 · waste vial"><title>W2 · waste vial</title>
+    <circle cx="335.26" cy="284.77" r="4.7"><title>location · X -133 mm · Y -238 mm</title></circle><text x="343.26" y="288.77" text-anchor="start">W2</text></g><g class="dv-item dv-vial" data-dv-item="12" tabindex="0" role="button" aria-label="Inspect W3 · waste vial"><title>W3 · waste vial</title>
+    <circle cx="335.26" cy="320.51" r="4.7"><title>location · X -133 mm · Y -271 mm</title></circle><text x="343.26" y="324.51" text-anchor="start">W3</text></g>
+      <g class="dv-marks"><path class="dv-mark" data-dv-target="0" d="M231.29 46.18l4 4-4 4-4-4z"><title>tip_rack.A2</title></path><path class="dv-mark" data-dv-target="1" d="M219.37 226.72l4 4-4 4-4-4z"><title>ito_pama_plate.A1</title></path><path class="dv-mark" data-dv-target="3" d="M275.69 221.63l4 4-4 4-4-4z"><title>tip_disposal.discard</title></path></g><circle class="dv-focus" r="9" visibility="hidden"/>
+    </svg>
+    <div class="dv-key"><span><i class="dv-labware-key"></i>Labware position</span><span><i class="dv-target-key"></i>Protocol target</span></div>
+    <div class="dv-inspector"><label for="dv-select">Inspect</label><select id="dv-select"><option value="">Entire deck</option>
+<optgroup label="Labware"><option value="item-0" data-count="1">E1 · process vial</option><option value="item-1" data-count="12">ITO-PAMA plate</option><option value="item-2" data-count="1">S1 · stock vial</option><option value="item-3" data-count="1">S2 · stock vial</option><option value="item-4" data-count="1">S3 · stock vial</option><option value="item-5" data-count="1">S4 · stock vial</option><option value="item-6" data-count="1">S5 · stock vial</option><option value="item-7" data-count="1">S6 · stock vial</option><option value="item-8" data-count="1">Tip disposal</option><option value="item-9" data-count="24">Tip rack</option><option value="item-10" data-count="1">W1 · waste vial</option><option value="item-11" data-count="1">W2 · waste vial</option><option value="item-12" data-count="1">W3 · waste vial</option></optgroup>
+    <optgroup label="Protocol targets"><option value="target-0" data-cx="231.29" data-cy="50.18" data-x="-229" data-y="-21.4">1. Pick up tip · tip_rack.A2</option><option value="target-1" data-cx="219.37" data-cy="230.72" data-x="-240" data-y="-188.1">2. Rinse well · ito_pama_plate.A1</option><option value="target-2" data-cx="219.37" data-cy="230.72" data-x="-240" data-y="-188.1">3. Clear well · ito_pama_plate.A1</option><option value="target-3" data-cx="275.69" data-cy="225.63" data-x="-188" data-y="-183.4">4. Drop tip · tip_disposal.discard</option></optgroup></select></div>
+    <output for="dv-select" class="dv-readout" aria-live="polite"></output>
+    <p class="dv-note">The mock setup selects stock and waste vials from the fluid inventory at runtime. The map shows the fixed targets.</p></section></div>
+    </div>
+  </section>
+    <div class="detail-grid"><article class="method"><h2>Method</h2><div class="check-status"><span id="stage-progress" role="status">0 of 3 stages checked</span><button id="clear-progress" hidden>Reset checklist</button></div><ol><li><div class="stage-num">01</div><div><h3>Pick a tip</h3><p>Home, then pick a tip from tip_rack.A2.</p></div><input type="checkbox" data-stage="0" aria-label="Mark Pick a tip as checked"></li><li><div class="stage-num">02</div><div><h3>Rinse A1</h3><p>Fill and remove 200 µL from ito_pama_plate.A1 for three cycles using the named water stock.</p></div><input type="checkbox" data-stage="1" aria-label="Mark Rinse A1 as checked"></li><li><div class="stage-num">03</div><div><h3>Flush and clear</h3><p>Flush the pipette once with 200 µL water, clear the well, drop the tip, and home.</p></div><input type="checkbox" data-stage="2" aria-label="Mark Flush and clear as checked"></li></ol>
+    <h2>Validation notes</h2><p>Mock-mode example. It requires a locally calibrated deck and explicit liquid-safety checks before hardware use.</p></article>
+    <aside class="setup"><h2>Equipment</h2><ul class="plain"><li>CubXL/PANDA gantry</li><li>Pipette</li><li>Tip rack</li><li>Waste position</li></ul><h2>Materials</h2><ul class="plain"><li>Water</li><li>ITO-PAMA plate or compatible well plate</li><li>Pipette tips</li></ul><h2>Source</h2><p><a href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/well_rinse_water.yaml">View revision <code>6e5cffe</code></a></p><p><a href="https://github.com/Ursa-Laboratories/CubOS/commits/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/well_rinse_water.yaml">Version history</a></p></aside></div></main><footer class="foot"><div class="shell foot-inner"><a href="https://www.ursalabs.ai/">Ursa Labs</a>
+    <a href="https://github.com/Ursa-Laboratories/CubOS_Protocol_Library">Protocol library on GitHub</a><a href="../../files/CUBOS-LICENSE.txt">MIT license notice</a>
+    <a href="../../contribute/">Contribute a protocol</a></div></footer></body></html>

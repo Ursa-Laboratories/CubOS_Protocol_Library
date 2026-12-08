@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contribute a protocol · Ursa</title>
+    <link rel="icon" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="../library.css" />
+    <link rel="stylesheet" href="editor.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="shell top-inner">
+        <a class="identity" href="../" aria-label="Ursa Protocols home"
+          ><img
+            src="../assets/ursa-wordmark.svg"
+            alt="Ursa"
+            width="81"
+            height="26"
+          /><span>Protocols</span></a
+        >
+        <nav aria-label="Main navigation">
+          <a class="library-nav" href="../">Library</a
+          ><a class="btn primary" href="./" aria-current="page">Contribute</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="shell editor-shell">
+        <div class="editor-top">
+          <div>
+            <h1>Contribute a method.</h1>
+            <p class="lede">
+              Save drafts on this device and submit a method for review.
+            </p>
+          </div>
+          <div class="draft-tools">
+            <label for="draft-select">Draft</label
+            ><select id="draft-select"></select
+            ><button type="button" class="btn secondary" id="new-draft">
+              New</button
+            ><label class="btn secondary import-label"
+              ><input
+                id="import-draft"
+                type="file"
+                accept=".json,application/json"
+              />Import</label
+            >
+          </div>
+        </div>
+        <p
+          class="save-status"
+          role="status"
+          aria-live="polite"
+          id="save-status"
+        >
+          New local draft
+        </p>
+        <form id="protocol-form" novalidate>
+          <section class="form-section">
+            <h2>About the method</h2>
+            <div class="field-grid">
+              <label class="field wide"
+                >Title <span class="required">Required</span
+                ><input
+                  id="title"
+                  maxlength="120"
+                  required
+                  placeholder="e.g. Rinse a well plate with water" /><span
+                  class="error"
+                  data-error="title"
+                ></span></label
+              ><label class="field"
+                >Category<select id="category">
+                  <option value="">Choose a category</option>
+                  <option>Liquid handling</option>
+                  <option>Dry bring-up</option>
+                  <option>Optical measurement</option>
+                  <option>Imaging</option>
+                  <option>Calibration</option>
+                  <option>Other</option>
+                </select></label
+              ><label class="field wide"
+                >Summary <span class="required">Required</span
+                ><textarea
+                  id="summary"
+                  maxlength="280"
+                  rows="3"
+                  required
+                  placeholder="What does this method do?"
+                ></textarea
+                ><span class="field-meta"
+                  ><span class="error" data-error="summary"></span
+                  ><span id="summary-count">0 / 280</span></span
+                ></label
+              ><label class="field"
+                >Author <span class="optional">Optional</span
+                ><input
+                  id="author"
+                  maxlength="80"
+                  placeholder="Name or handle" /></label
+              ><label class="field"
+                >Tags <span class="optional">Optional</span
+                ><input id="tags" placeholder="water, plate, rinse"
+              /></label>
+            </div>
+          </section>
+          <section class="form-section">
+            <h2>Hardware and materials</h2>
+            <div class="field-grid two">
+              <label class="field"
+                >Hardware<textarea
+                  id="equipment"
+                  rows="4"
+                  placeholder="One item per line"
+                ></textarea></label
+              ><label class="field"
+                >Materials<textarea
+                  id="materials"
+                  rows="4"
+                  placeholder="One item per line"
+                ></textarea>
+              </label>
+            </div>
+          </section>
+          <section class="form-section">
+            <div class="section-head">
+              <h2>Method steps</h2>
+              <button type="button" class="btn secondary" id="add-step">
+                Add step
+              </button>
+            </div>
+            <div id="steps-list" class="steps-list"></div>
+            <p class="error" id="steps-error"></p>
+          </section>
+          <section class="form-section">
+            <h2>CubOS source</h2>
+            <p class="section-note">
+              Attach a YAML file or paste its contents. A source file is
+              required for review.
+            </p>
+            <div class="source-row">
+              <label class="btn secondary import-label"
+                ><input
+                  type="file"
+                  id="source-file"
+                  accept=".yaml,.yml,text/yaml,text/plain"
+                />Choose YAML</label
+              ><span id="file-name">No file chosen</span>
+            </div>
+            <label class="field"
+              ><span class="sr-only">CubOS YAML source</span
+              ><textarea
+                id="source-text"
+                rows="10"
+                spellcheck="false"
+                placeholder="Paste CubOS YAML here"
+              ></textarea
+              ><span class="error" id="source-error"></span
+            ></label>
+          </section>
+          <section class="form-section">
+            <h2>Validation notes</h2>
+            <label class="field"
+              ><span class="sr-only">Validation notes</span
+              ><textarea
+                id="validation"
+                rows="5"
+                placeholder="What did you test? What still needs checking?"
+              ></textarea>
+            </label>
+          </section>
+          <section class="actions">
+            <p class="privacy-note">
+              Public submissions are reviewed on GitHub.
+            </p>
+            <div class="action-buttons">
+              <button type="button" class="btn secondary" id="download-draft">
+                Export JSON</button
+              ><button type="submit" class="btn primary">Prepare review</button>
+            </div>
+            <p class="form-message" id="form-message" role="alert"></p>
+          </section>
+        </form>
+      </div>
+    </main>
+    <script src="../data/catalog.js"></script>
+    <script src="editor.js"></script>
+  </body>
+</html>

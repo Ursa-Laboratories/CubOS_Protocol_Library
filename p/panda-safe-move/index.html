@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PANDA safe move · CUB protocols</title><meta name="description" content="A minimal signed-frame motion check that homes the gantry, makes a short XY move near home, and returns."><link rel="canonical" href="https://protocols.ursalabs.ai/p/panda-safe-move/">
+    <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../library.css"><link rel="stylesheet" href="../../deck-view.css"><script src="../../deck-view.js" defer></script><script src="../../app.js" defer></script></head><body>
+    <a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
+    <a class="identity" href="../../" aria-label="Ursa Protocols home"><img src="../../assets/ursa-wordmark.svg" alt="Ursa" width="81" height="26"><span>Protocols</span></a>
+    <nav aria-label="Main navigation"><a class="library-nav" href="../../">Library</a><a class="btn primary" href="../../contribute/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Contribute</a></nav>
+  </div></header><main id="main" class="shell detail" data-protocol="panda-safe-move" data-revision="6e5cffe"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Library</a><span>/</span><a href="../../?category=Dry%20bring-up">Dry bring-up</a></nav>
+    <div class="detail-head"><div><p class="kind">Dry bring-up</p><h1>PANDA safe move</h1><p class="intro">A minimal signed-frame motion check that homes the gantry, makes a short XY move near home, and returns.</p><div class="byline">Ursa Labs <span>·</span> <span>Source snapshot date: November 22, 2026</span></div></div><div aria-hidden="true" class="diagram move"><div class="glyph"><i></i><i></i><i></i></div></div></div>
+    <div class="detail-actions"><a class="btn primary" href="../../files/safe_move.yaml" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download protocol</a><button class="save btn secondary" type="button" data-save="panda-safe-move" data-title="PANDA safe move"
+    aria-label="Save PANDA safe move" aria-pressed="false" title="Save protocol"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Save protocol</span></button><button id="share" class="btn secondary"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 16H4V4h12v1"/></svg>Copy link</button><a class="textlink" href="../../contribute/?from=panda-safe-move">Adapt protocol</a></div>
+    <section class="protocol-setup" aria-labelledby="setup-heading" id="setup">
+    <h2 id="setup-heading">Protocol setup</h2>
+    <div class="protocol-setup-grid">
+      <section class="setup-files" aria-labelledby="config-files-heading"><h3 id="config-files-heading">Configuration files</h3>
+        <ul class="yaml-files"><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Gantry YAML</h4>
+        <a href="../../files/setup/configs/gantry/cub_xl_panda_home_origin.yaml" download aria-label="Download Gantry YAML">Download</a></div>
+      <details><summary title="View YAML"><code>cub_xl_panda_home_origin.yaml</code></summary>
+        <pre tabindex="0" aria-label="Gantry YAML contents"><code># PANDA gantry configuration for the CubOS home-origin (signed) frame.
+#
+# home_origin policy: WPos zero is the homed back-right-top corner and the
+# entire reachable workspace is negative. +X right, +Y back, +Z up — the axis
+# directions match deck_origin; only the zero corner differs. After a
+# successful home, WPos must read (0, 0, 0).
+#
+# Working volume verified against PANDA-BEAR's mill configuration
+# (src/panda_lib/hardware/grbl_cnc_mill/_configuration.json, and the
+# cubos-migration-2026-06-30 backup): $130=401, $131=301, $132=85, soft
+# limits on. Production DB positions (e.g. vial z near -195) are TOOL-POINT
+# coordinates that include tools.json offsets (pipette/electrode z +100,
+# decapper +61.5); the gantry itself travels 401 x 301 x 85. Instrument
+# offsets below are the tools.json values converted to CubOS semantics
+# (offset_cubos = -offset_pandabear, depth = +z offset). Confirm live
+# $130/$131/$132, the serial device path, homing corner, and jog directions
+# before trusting physical motion.
+
+serial_port: /dev/ttyUSB0
+gantry_type: cub_xl
+origin_policy: home_origin
+
+cnc:
+  default_feed_rate_mm_min: 3000.0
+  factory_z_travel_mm: 100.0
+  y_axis_motion: head
+  # Absolute Z ceiling for inter-labware travel, 5 mm below the homed top.
+  safe_z: -5.0
+
+working_volume:
+  x_min: -401.0
+  x_max: 0.0
+  y_min: -301.0
+  y_max: 0.0
+  z_min: -85.0
+  z_max: 0.0
+
+grbl_settings:
+  # Starting point copied from the deck-origin PANDA config (cub_xl_panda.yaml).
+  # Re-verify on the actual PANDA controller before trusting physical motion.
+  dir_invert_mask: 1
+  status_report: 0
+  homing_enable: true
+  homing_dir_mask: 0
+  steps_per_mm_x: 400.0
+  steps_per_mm_y: 400.0
+  steps_per_mm_z: 400.0
+  max_travel_x: 401.0
+  max_travel_y: 301.0
+  max_travel_z: 85.0
+
+instruments:
+  # Electrode probe; from tools.json &quot;electrode&quot; (56.7, -3.8, z 100).
+  potentiostat:
+    type: potentiostat
+    vendor: admiral
+    port: &quot;&quot;
+    channel: 0
+    offline: true
+    offset_x: -56.7
+    offset_y: 3.8
+    depth: 100.0
+
+  # Center lens; tools.json &quot;lens&quot; is the zero-offset reference tool.
+  camera:
+    type: camera
+    vendor: mount_only
+    offline: true
+    offset_x: 0.0
+    offset_y: 0.0
+    depth: 0.0
+
+  # Capper/decapper; from tools.json &quot;decapper&quot; (-62.9, -5.1, z 61.5).
+  vial_capper_decapper:
+    type: mounted_tool
+    vendor: mount_only
+    offline: true
+    offset_x: 62.9
+    offset_y: 5.1
+    depth: 61.5
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/gantry/cub_xl_panda_home_origin.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Deck YAML</h4>
+        <a href="../../files/setup/configs/deck/panda_bringup_deck.yaml" download aria-label="Download Deck YAML">Download</a></div>
+      <details><summary title="View YAML"><code>panda_bringup_deck.yaml</code></summary>
+        <pre tabindex="0" aria-label="Deck YAML contents"><code># Empty PANDA bring-up deck for signed-frame motion checks.
+#
+# Intentionally has no labware: Feature 01 hardware validation is motion-only
+# (home + conservative signed jogs). The calibrated PANDA deck arrives with
+# the production configuration import (Feature 02).
+
+labware: {}
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/deck/panda_bringup_deck.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Protocol YAML</h4>
+        <a href="../../files/safe_move.yaml" download aria-label="Download Protocol YAML">Download</a></div>
+      <details><summary title="View YAML"><code>safe_move.yaml</code></summary>
+        <pre tabindex="0" aria-label="Protocol YAML contents"><code># Minimal PANDA signed-frame bring-up protocol.
+#
+# Super-conservative first motion for the home_origin frame: home, then a
+# 20 mm XY excursion from the homed corner with the gantry Z held at the
+# -5 mm safe ceiling, then home again. Uses the offset-free camera mount so
+# the gantry XY equals the target XY exactly.
+#
+# Z targets are instrument-point positions: gantry Z = target Z + depth.
+# The camera/lens is the zero-offset reference tool (depth 0.0), so a target
+# Z of -5.0 puts the gantry exactly at the -5.0 safe ceiling.
+#
+# Run only after the cub_xl_panda_home_origin.yaml preflight passes: E-stop
+# in reach, machine clear, tool retracted, homing verified, WPos (0,0,0)
+# confirmed at the homed corner.
+
+positions:
+  near_home_park: [-20.0, -20.0, -5.0]
+
+protocol:
+  - home:
+
+  - move:
+      instrument: camera
+      position: near_home_park
+      travel_z: -5.0
+
+  - home:
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/safe_move.yaml">Pinned source on GitHub</a></details>
+    </li></ul>
+      </section>
+      <div class="setup-visual"><section class="deck-view" aria-labelledby="deck-title" id="deck">
+    <header class="dv-head"><h3 id="deck-title">Deck layout</h3><span>Top view</span></header>
+    <svg class="dv-map" viewBox="0 0 504.31 391" role="group" aria-labelledby="dv-title dv-desc">
+      <title id="dv-title">Deck layout in millimetres</title><desc id="dv-desc">The gantry working area and 0 labware groups, shown at their configured XY coordinates. Diamonds mark protocol targets.</desc>
+      <rect class="dv-envelope" x="45" y="27" width="434.31" height="326"/>
+    <g class="dv-grid" aria-hidden="true"><path d="M46.08 353V27"/><text x="46.08" y="369" text-anchor="middle">-400</text><path d="M154.39 353V27"/><text x="154.39" y="369" text-anchor="middle">-300</text><path d="M262.69 353V27"/><text x="262.69" y="369" text-anchor="middle">-200</text><path d="M371 353V27"/><text x="371" y="369" text-anchor="middle">-100</text><path d="M479.31 353V27"/><text x="479.31" y="369" text-anchor="middle">0</text><path d="M45 351.92H479.31"/><text x="38" y="355.92" text-anchor="end">-300</text><path d="M45 243.61H479.31"/><text x="38" y="247.61" text-anchor="end">-200</text><path d="M45 135.31H479.31"/><text x="38" y="139.31" text-anchor="end">-100</text><path d="M45 27H479.31"/><text x="38" y="31" text-anchor="end">0</text>
+    <text x="262.15" y="390" text-anchor="middle">X (mm)</text>
+    <text x="8" y="17">Y (mm)</text></g>
+      <g class="dv-marks"><path class="dv-mark" data-dv-target="0" d="M457.64 44.66l4 4-4 4-4-4z"><title>near_home_park</title></path></g><circle class="dv-focus" r="9" visibility="hidden"/>
+    </svg>
+    <div class="dv-key"><span><i class="dv-target-key"></i>Protocol target</span></div>
+    <div class="dv-inspector"><label for="dv-select">Inspect</label><select id="dv-select"><option value="">Entire deck</option>
+
+    <optgroup label="Protocol targets"><option value="target-0" data-cx="457.64" data-cy="48.66" data-x="-20" data-y="-20">1. Move · near_home_park</option></optgroup></select></div>
+    <output for="dv-select" class="dv-readout" aria-live="polite"></output>
+    <p class="dv-note">The bring-up deck contains no labware. The protocol defines a single near-home XY target.</p></section></div>
+    </div>
+  </section>
+    <div class="detail-grid"><article class="method"><h2>Method</h2><div class="check-status"><span id="stage-progress" role="status">0 of 2 stages checked</span><button id="clear-progress" hidden>Reset checklist</button></div><ol><li><div class="stage-num">01</div><div><h3>Preflight</h3><p>Confirm homing, the preflight checks, a clear work envelope, retracted tooling, and an accessible E-stop.</p></div><input type="checkbox" data-stage="0" aria-label="Mark Preflight as checked"></li><li><div class="stage-num">02</div><div><h3>Move</h3><p>Home, move to the configured near-home park position at the safe ceiling, then home again.</p></div><input type="checkbox" data-stage="1" aria-label="Mark Move as checked"></li></ol>
+    <h2>Validation notes</h2><p>Bring-up example. Complete site-specific calibration and preflight checks before using hardware.</p></article>
+    <aside class="setup"><h2>Equipment</h2><ul class="plain"><li>CubXL/PANDA gantry</li><li>Camera reference mount</li></ul><h2>Materials</h2><ul class="plain"><li>Clear work envelope</li></ul><h2>Source</h2><p><a href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/safe_move.yaml">View revision <code>6e5cffe</code></a></p><p><a href="https://github.com/Ursa-Laboratories/CubOS/commits/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/safe_move.yaml">Version history</a></p></aside></div></main><footer class="foot"><div class="shell foot-inner"><a href="https://www.ursalabs.ai/">Ursa Labs</a>
+    <a href="https://github.com/Ursa-Laboratories/CubOS_Protocol_Library">Protocol library on GitHub</a><a href="../../files/CUBOS-LICENSE.txt">MIT license notice</a>
+    <a href="../../contribute/">Contribute a protocol</a></div></footer></body></html>

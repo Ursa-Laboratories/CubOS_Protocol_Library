@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Offline multi-dispense · CUB protocols</title><meta name="description" content="A digital-simulation example that distributes 100 µL from one source well into three destinations."><link rel="canonical" href="https://protocols.ursalabs.ai/p/offline-multi-dispense/">
+    <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../library.css"><link rel="stylesheet" href="../../deck-view.css"><script src="../../deck-view.js" defer></script><script src="../../app.js" defer></script></head><body>
+    <a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
+    <a class="identity" href="../../" aria-label="Ursa Protocols home"><img src="../../assets/ursa-wordmark.svg" alt="Ursa" width="81" height="26"><span>Protocols</span></a>
+    <nav aria-label="Main navigation"><a class="library-nav" href="../../">Library</a><a class="btn primary" href="../../contribute/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Contribute</a></nav>
+  </div></header><main id="main" class="shell detail" data-protocol="offline-multi-dispense" data-revision="6e5cffe"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Library</a><span>/</span><a href="../../?category=Liquid%20handling">Liquid handling</a></nav>
+    <div class="detail-head"><div><p class="kind">Liquid handling</p><h1>Offline multi-dispense</h1><p class="intro">A digital-simulation example that distributes 100 µL from one source well into three destinations.</p><div class="byline">Ursa Labs <span>·</span> <span>Source snapshot date: November 22, 2026</span></div></div><div aria-hidden="true" class="diagram plate"><div class="glyph"><i></i><i></i><i></i></div></div></div>
+    <div class="detail-actions"><a class="btn primary" href="../../files/multi-dispense.yaml" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download protocol</a><button class="save btn secondary" type="button" data-save="offline-multi-dispense" data-title="Offline multi-dispense"
+    aria-label="Save Offline multi-dispense" aria-pressed="false" title="Save protocol"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Save protocol</span></button><button id="share" class="btn secondary"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 16H4V4h12v1"/></svg>Copy link</button><a class="textlink" href="../../contribute/?from=offline-multi-dispense">Adapt protocol</a></div>
+    <section class="protocol-setup" aria-labelledby="setup-heading" id="setup">
+    <h2 id="setup-heading">Protocol setup</h2>
+    <div class="protocol-setup-grid">
+      <section class="setup-files" aria-labelledby="config-files-heading"><h3 id="config-files-heading">Configuration files</h3>
+        <ul class="yaml-files"><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Gantry YAML</h4>
+        <a href="../../files/setup/tests/fixtures/configs/pipette_tip_transfer/gantry.yaml" download aria-label="Download Gantry YAML">Download</a></div>
+      <details><summary title="View YAML"><code>gantry.yaml</code></summary>
+        <pre tabindex="0" aria-label="Gantry YAML contents"><code># Automated-test fixture. Uses /dev/null and must never control hardware.
+
+serial_port: /dev/null
+gantry_type: cub_xl
+cnc:
+  factory_z_travel_mm: 129.0
+  y_axis_motion: head
+  safe_z: 69.0
+
+working_volume:
+  x_min: 0.0
+  x_max: 307.0
+  y_min: 0.0
+  y_max: 300.0
+  z_min: 0.0
+  z_max: 129.0
+
+instruments:
+  pipette:
+    type: pipette
+    vendor: opentrons
+    pipette_model: p300_single_gen2
+    port: ''
+    baud_rate: 115200
+    offline: true
+    offset_x: 72.0
+    offset_y: -6.0
+    depth: 0.0
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/tests/fixtures/configs/pipette_tip_transfer/gantry.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Deck YAML</h4>
+        <a href="../../files/setup/tests/fixtures/configs/pipette_tip_transfer/deck.yaml" download aria-label="Download Deck YAML">Download</a></div>
+      <details><summary title="View YAML"><code>deck.yaml</code></summary>
+        <pre tabindex="0" aria-label="Deck YAML contents"><code># Automated-test pipette/tip fixture with fake coordinates.
+
+labware:
+  plate:
+    load_name: sbs_96_wellplate
+    name: pipette_tip_sim_plate
+    calibration:
+      a1: { x: 190.0, y: 90.0, z: 30.0 }
+      a2: { x: 199.0, y: 90.0, z: 30.0 }
+
+  tip_rack:
+    load_name: ursa_tip_rack
+    name: pipette_tip_sim_rack
+    # Opentrons OT-2 96 Tip Rack 300 uL labware definition: tipLength 59.3 mm.
+    # pickup_z is the bare-nozzle pickup plane; after pickup the simulated tip
+    # endpoint sits at z ~= 5.4 mm, matching the definition's well/tip bottom.
+    tip_length: 59.3
+    pickup_z: 64.7
+    drop_z: 34.0
+    calibration:
+      a1: { x: 210.0, y: 230.0 }
+      a2: { x: 218.5, y: 230.0 }
+
+  tip_disposal:
+    type: tip_disposal
+    name: pipette_tip_sim_disposal
+    model_name: pipette_tip_sim_disposal
+    length: 54.0
+    width: 54.0
+    height: 38.0
+    location:
+      x: 260.0
+      y: 260.0
+      z: 38.0
+    slots:
+      discard:
+        description: Center of the offline used-tip disposal target.
+        supported_labware_types: [pipette_tip]
+        location:
+          x: 260.0
+          y: 260.0
+          z: 38.0
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/tests/fixtures/configs/pipette_tip_transfer/deck.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Protocol YAML</h4>
+        <a href="../../files/multi-dispense.yaml" download aria-label="Download Protocol YAML">Download</a></div>
+      <details><summary title="View YAML"><code>multi-dispense.yaml</code></summary>
+        <pre tabindex="0" aria-label="Protocol YAML contents"><code># Offline-only example: use the adjacent gantry.yaml and deck.yaml.
+protocol:
+  - home:
+  - pick_up_tip:
+      position: tip_rack.A1
+  - multi_dispense:
+      source: plate.A1
+      destinations: [plate.B1, plate.C1, plate.D1]
+      volumes: [20.0, 30.0, 50.0]
+      source_height: -2.0
+      destination_height: 4.0
+  - drop_tip:
+      position: tip_disposal.discard
+  - home:
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/tests/fixtures/configs/pipette_tip_transfer/multi_dispense.yaml">Pinned source on GitHub</a></details>
+    </li></ul>
+      </section>
+      <div class="setup-visual"><section class="deck-view" aria-labelledby="deck-title" id="deck">
+    <header class="dv-head"><h3 id="deck-title">Deck layout</h3><span>Top view</span></header>
+    <svg class="dv-map" viewBox="0 0 403.61 391" role="group" aria-labelledby="dv-title dv-desc">
+      <title id="dv-title">Deck layout in millimetres</title><desc id="dv-desc">The gantry working area and 3 labware groups, shown at their configured XY coordinates. Diamonds mark protocol targets.</desc>
+      <rect class="dv-envelope" x="45" y="27" width="333.61" height="326"/>
+    <g class="dv-grid" aria-hidden="true"><path d="M45 353V27"/><text x="45" y="369" text-anchor="middle">0</text><path d="M153.67 353V27"/><text x="153.67" y="369" text-anchor="middle">100</text><path d="M262.33 353V27"/><text x="262.33" y="369" text-anchor="middle">200</text><path d="M371 353V27"/><text x="371" y="369" text-anchor="middle">300</text><path d="M45 353H378.61"/><text x="38" y="357" text-anchor="end">0</text><path d="M45 244.33H378.61"/><text x="38" y="248.33" text-anchor="end">100</text><path d="M45 135.67H378.61"/><text x="38" y="139.67" text-anchor="end">200</text><path d="M45 27H378.61"/><text x="38" y="31" text-anchor="end">300</text>
+    <text x="211.8" y="390" text-anchor="middle">X (mm)</text>
+    <text x="8" y="17">Y (mm)</text></g><g class="dv-item dv-plate" data-dv-item="0" tabindex="0" role="button" aria-label="Inspect Plate"><title>Plate</title>
+    <rect class="dv-group" x="247.47" y="251.2" width="115.58" height="76.46" rx="3"/><circle cx="251.47" cy="255.2" r="2.7"><title>A1 · X 190 mm · Y 90 mm</title></circle><circle cx="261.25" cy="255.2" r="2.7"><title>A2 · X 199 mm · Y 90 mm</title></circle><circle cx="271.03" cy="255.2" r="2.7"><title>A3 · X 208 mm · Y 90 mm</title></circle><circle cx="280.81" cy="255.2" r="2.7"><title>A4 · X 217 mm · Y 90 mm</title></circle><circle cx="290.59" cy="255.2" r="2.7"><title>A5 · X 226 mm · Y 90 mm</title></circle><circle cx="300.37" cy="255.2" r="2.7"><title>A6 · X 235 mm · Y 90 mm</title></circle><circle cx="310.15" cy="255.2" r="2.7"><title>A7 · X 244 mm · Y 90 mm</title></circle><circle cx="319.93" cy="255.2" r="2.7"><title>A8 · X 253 mm · Y 90 mm</title></circle><circle cx="329.71" cy="255.2" r="2.7"><title>A9 · X 262 mm · Y 90 mm</title></circle><circle cx="339.49" cy="255.2" r="2.7"><title>A10 · X 271 mm · Y 90 mm</title></circle><circle cx="349.27" cy="255.2" r="2.7"><title>A11 · X 280 mm · Y 90 mm</title></circle><circle cx="359.05" cy="255.2" r="2.7"><title>A12 · X 289 mm · Y 90 mm</title></circle><circle cx="251.47" cy="264.98" r="2.7"><title>B1 · X 190 mm · Y 81 mm</title></circle><circle cx="261.25" cy="264.98" r="2.7"><title>B2 · X 199 mm · Y 81 mm</title></circle><circle cx="271.03" cy="264.98" r="2.7"><title>B3 · X 208 mm · Y 81 mm</title></circle><circle cx="280.81" cy="264.98" r="2.7"><title>B4 · X 217 mm · Y 81 mm</title></circle><circle cx="290.59" cy="264.98" r="2.7"><title>B5 · X 226 mm · Y 81 mm</title></circle><circle cx="300.37" cy="264.98" r="2.7"><title>B6 · X 235 mm · Y 81 mm</title></circle><circle cx="310.15" cy="264.98" r="2.7"><title>B7 · X 244 mm · Y 81 mm</title></circle><circle cx="319.93" cy="264.98" r="2.7"><title>B8 · X 253 mm · Y 81 mm</title></circle><circle cx="329.71" cy="264.98" r="2.7"><title>B9 · X 262 mm · Y 81 mm</title></circle><circle cx="339.49" cy="264.98" r="2.7"><title>B10 · X 271 mm · Y 81 mm</title></circle><circle cx="349.27" cy="264.98" r="2.7"><title>B11 · X 280 mm · Y 81 mm</title></circle><circle cx="359.05" cy="264.98" r="2.7"><title>B12 · X 289 mm · Y 81 mm</title></circle><circle cx="251.47" cy="274.76" r="2.7"><title>C1 · X 190 mm · Y 72 mm</title></circle><circle cx="261.25" cy="274.76" r="2.7"><title>C2 · X 199 mm · Y 72 mm</title></circle><circle cx="271.03" cy="274.76" r="2.7"><title>C3 · X 208 mm · Y 72 mm</title></circle><circle cx="280.81" cy="274.76" r="2.7"><title>C4 · X 217 mm · Y 72 mm</title></circle><circle cx="290.59" cy="274.76" r="2.7"><title>C5 · X 226 mm · Y 72 mm</title></circle><circle cx="300.37" cy="274.76" r="2.7"><title>C6 · X 235 mm · Y 72 mm</title></circle><circle cx="310.15" cy="274.76" r="2.7"><title>C7 · X 244 mm · Y 72 mm</title></circle><circle cx="319.93" cy="274.76" r="2.7"><title>C8 · X 253 mm · Y 72 mm</title></circle><circle cx="329.71" cy="274.76" r="2.7"><title>C9 · X 262 mm · Y 72 mm</title></circle><circle cx="339.49" cy="274.76" r="2.7"><title>C10 · X 271 mm · Y 72 mm</title></circle><circle cx="349.27" cy="274.76" r="2.7"><title>C11 · X 280 mm · Y 72 mm</title></circle><circle cx="359.05" cy="274.76" r="2.7"><title>C12 · X 289 mm · Y 72 mm</title></circle><circle cx="251.47" cy="284.54" r="2.7"><title>D1 · X 190 mm · Y 63 mm</title></circle><circle cx="261.25" cy="284.54" r="2.7"><title>D2 · X 199 mm · Y 63 mm</title></circle><circle cx="271.03" cy="284.54" r="2.7"><title>D3 · X 208 mm · Y 63 mm</title></circle><circle cx="280.81" cy="284.54" r="2.7"><title>D4 · X 217 mm · Y 63 mm</title></circle><circle cx="290.59" cy="284.54" r="2.7"><title>D5 · X 226 mm · Y 63 mm</title></circle><circle cx="300.37" cy="284.54" r="2.7"><title>D6 · X 235 mm · Y 63 mm</title></circle><circle cx="310.15" cy="284.54" r="2.7"><title>D7 · X 244 mm · Y 63 mm</title></circle><circle cx="319.93" cy="284.54" r="2.7"><title>D8 · X 253 mm · Y 63 mm</title></circle><circle cx="329.71" cy="284.54" r="2.7"><title>D9 · X 262 mm · Y 63 mm</title></circle><circle cx="339.49" cy="284.54" r="2.7"><title>D10 · X 271 mm · Y 63 mm</title></circle><circle cx="349.27" cy="284.54" r="2.7"><title>D11 · X 280 mm · Y 63 mm</title></circle><circle cx="359.05" cy="284.54" r="2.7"><title>D12 · X 289 mm · Y 63 mm</title></circle><circle cx="251.47" cy="294.32" r="2.7"><title>E1 · X 190 mm · Y 54 mm</title></circle><circle cx="261.25" cy="294.32" r="2.7"><title>E2 · X 199 mm · Y 54 mm</title></circle><circle cx="271.03" cy="294.32" r="2.7"><title>E3 · X 208 mm · Y 54 mm</title></circle><circle cx="280.81" cy="294.32" r="2.7"><title>E4 · X 217 mm · Y 54 mm</title></circle><circle cx="290.59" cy="294.32" r="2.7"><title>E5 · X 226 mm · Y 54 mm</title></circle><circle cx="300.37" cy="294.32" r="2.7"><title>E6 · X 235 mm · Y 54 mm</title></circle><circle cx="310.15" cy="294.32" r="2.7"><title>E7 · X 244 mm · Y 54 mm</title></circle><circle cx="319.93" cy="294.32" r="2.7"><title>E8 · X 253 mm · Y 54 mm</title></circle><circle cx="329.71" cy="294.32" r="2.7"><title>E9 · X 262 mm · Y 54 mm</title></circle><circle cx="339.49" cy="294.32" r="2.7"><title>E10 · X 271 mm · Y 54 mm</title></circle><circle cx="349.27" cy="294.32" r="2.7"><title>E11 · X 280 mm · Y 54 mm</title></circle><circle cx="359.05" cy="294.32" r="2.7"><title>E12 · X 289 mm · Y 54 mm</title></circle><circle cx="251.47" cy="304.1" r="2.7"><title>F1 · X 190 mm · Y 45 mm</title></circle><circle cx="261.25" cy="304.1" r="2.7"><title>F2 · X 199 mm · Y 45 mm</title></circle><circle cx="271.03" cy="304.1" r="2.7"><title>F3 · X 208 mm · Y 45 mm</title></circle><circle cx="280.81" cy="304.1" r="2.7"><title>F4 · X 217 mm · Y 45 mm</title></circle><circle cx="290.59" cy="304.1" r="2.7"><title>F5 · X 226 mm · Y 45 mm</title></circle><circle cx="300.37" cy="304.1" r="2.7"><title>F6 · X 235 mm · Y 45 mm</title></circle><circle cx="310.15" cy="304.1" r="2.7"><title>F7 · X 244 mm · Y 45 mm</title></circle><circle cx="319.93" cy="304.1" r="2.7"><title>F8 · X 253 mm · Y 45 mm</title></circle><circle cx="329.71" cy="304.1" r="2.7"><title>F9 · X 262 mm · Y 45 mm</title></circle><circle cx="339.49" cy="304.1" r="2.7"><title>F10 · X 271 mm · Y 45 mm</title></circle><circle cx="349.27" cy="304.1" r="2.7"><title>F11 · X 280 mm · Y 45 mm</title></circle><circle cx="359.05" cy="304.1" r="2.7"><title>F12 · X 289 mm · Y 45 mm</title></circle><circle cx="251.47" cy="313.88" r="2.7"><title>G1 · X 190 mm · Y 36 mm</title></circle><circle cx="261.25" cy="313.88" r="2.7"><title>G2 · X 199 mm · Y 36 mm</title></circle><circle cx="271.03" cy="313.88" r="2.7"><title>G3 · X 208 mm · Y 36 mm</title></circle><circle cx="280.81" cy="313.88" r="2.7"><title>G4 · X 217 mm · Y 36 mm</title></circle><circle cx="290.59" cy="313.88" r="2.7"><title>G5 · X 226 mm · Y 36 mm</title></circle><circle cx="300.37" cy="313.88" r="2.7"><title>G6 · X 235 mm · Y 36 mm</title></circle><circle cx="310.15" cy="313.88" r="2.7"><title>G7 · X 244 mm · Y 36 mm</title></circle><circle cx="319.93" cy="313.88" r="2.7"><title>G8 · X 253 mm · Y 36 mm</title></circle><circle cx="329.71" cy="313.88" r="2.7"><title>G9 · X 262 mm · Y 36 mm</title></circle><circle cx="339.49" cy="313.88" r="2.7"><title>G10 · X 271 mm · Y 36 mm</title></circle><circle cx="349.27" cy="313.88" r="2.7"><title>G11 · X 280 mm · Y 36 mm</title></circle><circle cx="359.05" cy="313.88" r="2.7"><title>G12 · X 289 mm · Y 36 mm</title></circle><circle cx="251.47" cy="323.66" r="2.7"><title>H1 · X 190 mm · Y 27 mm</title></circle><circle cx="261.25" cy="323.66" r="2.7"><title>H2 · X 199 mm · Y 27 mm</title></circle><circle cx="271.03" cy="323.66" r="2.7"><title>H3 · X 208 mm · Y 27 mm</title></circle><circle cx="280.81" cy="323.66" r="2.7"><title>H4 · X 217 mm · Y 27 mm</title></circle><circle cx="290.59" cy="323.66" r="2.7"><title>H5 · X 226 mm · Y 27 mm</title></circle><circle cx="300.37" cy="323.66" r="2.7"><title>H6 · X 235 mm · Y 27 mm</title></circle><circle cx="310.15" cy="323.66" r="2.7"><title>H7 · X 244 mm · Y 27 mm</title></circle><circle cx="319.93" cy="323.66" r="2.7"><title>H8 · X 253 mm · Y 27 mm</title></circle><circle cx="329.71" cy="323.66" r="2.7"><title>H9 · X 262 mm · Y 27 mm</title></circle><circle cx="339.49" cy="323.66" r="2.7"><title>H10 · X 271 mm · Y 27 mm</title></circle><circle cx="349.27" cy="323.66" r="2.7"><title>H11 · X 280 mm · Y 27 mm</title></circle><circle cx="359.05" cy="323.66" r="2.7"><title>H12 · X 289 mm · Y 27 mm</title></circle><text x="305.26" y="246.2" text-anchor="middle">Plate</text></g><g class="dv-item dv-tips" data-dv-item="1" tabindex="0" role="button" aria-label="Inspect Tip rack"><title>Tip rack</title>
+    <rect class="dv-group" x="269.2" y="99.07" width="17.24" height="137.31" rx="3"/><circle cx="273.2" cy="103.07" r="2.7"><title>A1 · X 210 mm · Y 230 mm</title></circle><circle cx="282.44" cy="103.07" r="2.7"><title>A2 · X 218.5 mm · Y 230 mm</title></circle><circle cx="273.2" cy="112.3" r="2.7"><title>B1 · X 210 mm · Y 221.5 mm</title></circle><circle cx="282.44" cy="112.3" r="2.7"><title>B2 · X 218.5 mm · Y 221.5 mm</title></circle><circle cx="273.2" cy="121.54" r="2.7"><title>C1 · X 210 mm · Y 213 mm</title></circle><circle cx="282.44" cy="121.54" r="2.7"><title>C2 · X 218.5 mm · Y 213 mm</title></circle><circle cx="273.2" cy="130.78" r="2.7"><title>D1 · X 210 mm · Y 204.5 mm</title></circle><circle cx="282.44" cy="130.78" r="2.7"><title>D2 · X 218.5 mm · Y 204.5 mm</title></circle><circle cx="273.2" cy="140.01" r="2.7"><title>E1 · X 210 mm · Y 196 mm</title></circle><circle cx="282.44" cy="140.01" r="2.7"><title>E2 · X 218.5 mm · Y 196 mm</title></circle><circle cx="273.2" cy="149.25" r="2.7"><title>F1 · X 210 mm · Y 187.5 mm</title></circle><circle cx="282.44" cy="149.25" r="2.7"><title>F2 · X 218.5 mm · Y 187.5 mm</title></circle><circle cx="273.2" cy="158.49" r="2.7"><title>G1 · X 210 mm · Y 179 mm</title></circle><circle cx="282.44" cy="158.49" r="2.7"><title>G2 · X 218.5 mm · Y 179 mm</title></circle><circle cx="273.2" cy="167.72" r="2.7"><title>H1 · X 210 mm · Y 170.5 mm</title></circle><circle cx="282.44" cy="167.72" r="2.7"><title>H2 · X 218.5 mm · Y 170.5 mm</title></circle><circle cx="273.2" cy="176.96" r="2.7"><title>I1 · X 210 mm · Y 162 mm</title></circle><circle cx="282.44" cy="176.96" r="2.7"><title>I2 · X 218.5 mm · Y 162 mm</title></circle><circle cx="273.2" cy="186.2" r="2.7"><title>J1 · X 210 mm · Y 153.5 mm</title></circle><circle cx="282.44" cy="186.2" r="2.7"><title>J2 · X 218.5 mm · Y 153.5 mm</title></circle><circle cx="273.2" cy="195.43" r="2.7"><title>K1 · X 210 mm · Y 145 mm</title></circle><circle cx="282.44" cy="195.43" r="2.7"><title>K2 · X 218.5 mm · Y 145 mm</title></circle><circle cx="273.2" cy="204.67" r="2.7"><title>L1 · X 210 mm · Y 136.5 mm</title></circle><circle cx="282.44" cy="204.67" r="2.7"><title>L2 · X 218.5 mm · Y 136.5 mm</title></circle><circle cx="273.2" cy="213.91" r="2.7"><title>M1 · X 210 mm · Y 128 mm</title></circle><circle cx="282.44" cy="213.91" r="2.7"><title>M2 · X 218.5 mm · Y 128 mm</title></circle><circle cx="273.2" cy="223.14" r="2.7"><title>N1 · X 210 mm · Y 119.5 mm</title></circle><circle cx="282.44" cy="223.14" r="2.7"><title>N2 · X 218.5 mm · Y 119.5 mm</title></circle><circle cx="273.2" cy="232.38" r="2.7"><title>O1 · X 210 mm · Y 111 mm</title></circle><circle cx="282.44" cy="232.38" r="2.7"><title>O2 · X 218.5 mm · Y 111 mm</title></circle><text x="277.82" y="94.07" text-anchor="middle">Tip rack</text></g><g class="dv-item dv-disposal" data-dv-item="2" tabindex="0" role="button" aria-label="Inspect Tip disposal"><title>Tip disposal</title>
+    <circle cx="327.53" cy="70.47" r="4.7"><title>discard · X 260 mm · Y 260 mm</title></circle><text x="319.53" y="74.47" text-anchor="end">Tip disposal</text></g>
+      <g class="dv-marks"><path class="dv-mark" data-dv-target="0" d="M273.2 99.07l4 4-4 4-4-4z"><title>tip_rack.A1</title></path><path class="dv-mark" data-dv-target="1" d="M251.47 251.2l4 4-4 4-4-4z"><title>plate.A1</title></path><path class="dv-mark" data-dv-target="2" d="M251.47 260.98l4 4-4 4-4-4z"><title>plate.B1</title></path><path class="dv-mark" data-dv-target="3" d="M251.47 270.76l4 4-4 4-4-4z"><title>plate.C1</title></path><path class="dv-mark" data-dv-target="4" d="M251.47 280.54l4 4-4 4-4-4z"><title>plate.D1</title></path><path class="dv-mark" data-dv-target="5" d="M327.53 66.47l4 4-4 4-4-4z"><title>tip_disposal.discard</title></path></g><circle class="dv-focus" r="9" visibility="hidden"/>
+    </svg>
+    <div class="dv-key"><span><i class="dv-labware-key"></i>Labware position</span><span><i class="dv-target-key"></i>Protocol target</span></div>
+    <div class="dv-inspector"><label for="dv-select">Inspect</label><select id="dv-select"><option value="">Entire deck</option>
+<optgroup label="Labware"><option value="item-0" data-count="96">Plate</option><option value="item-1" data-count="30">Tip rack</option><option value="item-2" data-count="1">Tip disposal</option></optgroup>
+    <optgroup label="Protocol targets"><option value="target-0" data-cx="273.2" data-cy="103.07" data-x="210" data-y="230">1. Pick up tip · tip_rack.A1</option><option value="target-1" data-cx="251.47" data-cy="255.2" data-x="190" data-y="90">2. Multi dispense · source · plate.A1</option><option value="target-2" data-cx="251.47" data-cy="264.98" data-x="190" data-y="81">3. Dispense · plate.B1</option><option value="target-3" data-cx="251.47" data-cy="274.76" data-x="190" data-y="72">4. Dispense · plate.C1</option><option value="target-4" data-cx="251.47" data-cy="284.54" data-x="190" data-y="63">5. Dispense · plate.D1</option><option value="target-5" data-cx="327.53" data-cy="70.47" data-x="260" data-y="260">6. Drop tip · tip_disposal.discard</option></optgroup></select></div>
+    <output for="dv-select" class="dv-readout" aria-live="polite"></output>
+    <p class="dv-note">Coordinates come from the offline simulation fixture.</p></section></div>
+    </div>
+  </section>
+    <div class="detail-grid"><article class="method"><h2>Method</h2><div class="check-status"><span id="stage-progress" role="status">0 of 3 stages checked</span><button id="clear-progress" hidden>Reset checklist</button></div><ol><li><div class="stage-num">01</div><div><h3>Pick a tip</h3><p>Home and pick up a disposable tip from tip_rack.A1.</p></div><input type="checkbox" data-stage="0" aria-label="Mark Pick a tip as checked"></li><li><div class="stage-num">02</div><div><h3>Dispense</h3><p>Dispense 20 µL to B1, 30 µL to C1, and 50 µL to D1 from plate.A1.</p></div><input type="checkbox" data-stage="1" aria-label="Mark Dispense as checked"></li><li><div class="stage-num">03</div><div><h3>Finish</h3><p>Drop the tip into disposal and home.</p></div><input type="checkbox" data-stage="2" aria-label="Mark Finish as checked"></li></ol>
+    <h2>Validation notes</h2><p>Offline-only example. Use the adjacent fixture gantry and deck files for digital simulation.</p></article>
+    <aside class="setup"><h2>Equipment</h2><ul class="plain"><li>CubXL simulated gantry</li><li>Offline pipette</li><li>96-well plate</li><li>Tip rack</li></ul><h2>Materials</h2><ul class="plain"><li>Simulated samples</li></ul><h2>Source</h2><p><a href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/tests/fixtures/configs/pipette_tip_transfer/multi_dispense.yaml">View revision <code>6e5cffe</code></a></p><p><a href="https://github.com/Ursa-Laboratories/CubOS/commits/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/tests/fixtures/configs/pipette_tip_transfer/multi_dispense.yaml">Version history</a></p></aside></div></main><footer class="foot"><div class="shell foot-inner"><a href="https://www.ursalabs.ai/">Ursa Labs</a>
+    <a href="https://github.com/Ursa-Laboratories/CubOS_Protocol_Library">Protocol library on GitHub</a><a href="../../files/CUBOS-LICENSE.txt">MIT license notice</a>
+    <a href="../../contribute/">Contribute a protocol</a></div></footer></body></html>

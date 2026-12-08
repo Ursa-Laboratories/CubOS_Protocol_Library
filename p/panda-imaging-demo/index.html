@@ -1,0 +1,358 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PANDA imaging demo · CUB protocols</title><meta name="description" content="Moves a camera to two wells, captures a lit image, and demonstrates the packaged image-well sequence."><link rel="canonical" href="https://protocols.ursalabs.ai/p/panda-imaging-demo/">
+    <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../library.css"><link rel="stylesheet" href="../../deck-view.css"><script src="../../deck-view.js" defer></script><script src="../../app.js" defer></script></head><body>
+    <a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
+    <a class="identity" href="../../" aria-label="Ursa Protocols home"><img src="../../assets/ursa-wordmark.svg" alt="Ursa" width="81" height="26"><span>Protocols</span></a>
+    <nav aria-label="Main navigation"><a class="library-nav" href="../../">Library</a><a class="btn primary" href="../../contribute/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Contribute</a></nav>
+  </div></header><main id="main" class="shell detail" data-protocol="panda-imaging-demo" data-revision="6e5cffe"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Library</a><span>/</span><a href="../../?category=Imaging">Imaging</a></nav>
+    <div class="detail-head"><div><p class="kind">Imaging</p><h1>PANDA imaging demo</h1><p class="intro">Moves a camera to two wells, captures a lit image, and demonstrates the packaged image-well sequence.</p><div class="byline">Ursa Labs <span>·</span> <span>Source snapshot date: November 22, 2026</span></div></div><div aria-hidden="true" class="diagram image"><div class="glyph"><i></i><i></i><i></i></div></div></div>
+    <div class="detail-actions"><a class="btn primary" href="../../files/imaging_demo.yaml" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download protocol</a><button class="save btn secondary" type="button" data-save="panda-imaging-demo" data-title="PANDA imaging demo"
+    aria-label="Save PANDA imaging demo" aria-pressed="false" title="Save protocol"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Save protocol</span></button><button id="share" class="btn secondary"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 16H4V4h12v1"/></svg>Copy link</button><a class="textlink" href="../../contribute/?from=panda-imaging-demo">Adapt protocol</a></div>
+    <section class="protocol-setup" aria-labelledby="setup-heading" id="setup">
+    <h2 id="setup-heading">Protocol setup</h2>
+    <div class="protocol-setup-grid">
+      <section class="setup-files" aria-labelledby="config-files-heading"><h3 id="config-files-heading">Configuration files</h3>
+        <ul class="yaml-files"><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Gantry YAML</h4>
+        <a href="../../files/setup/configs/gantry/cub_xl_panda_imaging.yaml" download aria-label="Download Gantry YAML">Download</a></div>
+      <details><summary title="View YAML"><code>cub_xl_panda_imaging.yaml</code></summary>
+        <pre tabindex="0" aria-label="Gantry YAML contents"><code># PANDA gantry configuration with the imaging stack (camera + lights) live.
+#
+# Same frame and motion envelope as cub_xl_panda.yaml (front-left-bottom
+# origin, +X right, +Y back, +Z up); adds the FLIR high-res camera and the
+# Pawduino imaging lights as first-class instruments so protocols can
+# move / set_lights / capture / image_well.
+#
+# Dry-run ready as checked in: every instrument is `offline: true`, so
+# `capture` writes placeholder PNGs and `set_lights` simulates in memory.
+# For the real bench, per instrument:
+#   camera: set `offline: false`. Requires the Spinnaker SDK + PySpin wheel
+#           (https://www.flir.com/products/spinnaker-sdk/); for a plain USB
+#           webcam instead, switch `vendor: opencv`.
+#   lights: set `offline: false` and set `port` to the Pawduino's serial
+#           device (e.g. /dev/ttyACM0). The capper and pipette share this
+#           Arduino — give every Pawduino-backed instrument the SAME port;
+#           the shared link opens it once.
+
+serial_port: /dev/ttyUSB0
+gantry_type: cub_xl
+
+cnc:
+  default_feed_rate_mm_min: 3000.0
+  factory_z_travel_mm: 100.0
+  y_axis_motion: head
+  # Absolute deck-frame Z used for inter-labware travel and the entry
+  # approach to the first well of a scan. Bounded by the deepest mounted
+  # instrument: gantry z = safe_z + instrument depth must stay within
+  # z_max (100), so with the camera's 32 mm standoff safe_z &lt;= 68.
+  safe_z: 60.0
+
+working_volume:
+  x_min: 0.0
+  x_max: 400.0
+  y_min: 0.0
+  y_max: 300.0
+  z_min: 0.0
+  z_max: 100.0
+
+grbl_settings:
+  # Starting point copied from the Cub XL ASMI controller config. Re-verify on
+  # the actual PANDA controller before trusting physical motion.
+  dir_invert_mask: 1
+  status_report: 0
+  homing_enable: true
+  homing_dir_mask: 0
+  steps_per_mm_x: 400.0
+  steps_per_mm_y: 400.0
+  steps_per_mm_z: 400.0
+  max_travel_x: 400.0
+  max_travel_y: 300.0
+  max_travel_z: 100.0
+
+instruments:
+  camera:
+    type: camera
+    vendor: flir
+    camera_id: 0
+    offline: true
+    offset_x: 0.0
+    offset_y: 0.0
+    # Center mount; estimated imaging standoff above deck targets.
+    depth: 32.0
+
+  lights:
+    type: lighting
+    vendor: pawduino
+    port: &quot;&quot;
+    offline: true
+    offset_x: 0.0
+    offset_y: 0.0
+    # White + contact (red/blue) imaging lights on the Pawduino.
+    depth: 0.0
+
+  vial_capper_decapper:
+    type: mounted_tool
+    vendor: mount_only
+    offline: true
+    offset_x: 58.0
+    offset_y: 0.0
+    # Right white tool; approximate capper/decapper centerline.
+    depth: 48.0
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/gantry/cub_xl_panda_imaging.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Deck YAML</h4>
+        <a href="../../files/setup/configs/deck/panda_deck.yaml" download aria-label="Download Deck YAML">Download</a></div>
+      <details><summary title="View YAML"><code>panda_deck.yaml</code></summary>
+        <pre tabindex="0" aria-label="Deck YAML contents"><code># PANDA deck layout for the CubOS deck-origin frame.
+#
+# Estimated from panda-deck.jpg. Frame:
+#   origin = front-left-bottom reachable work volume
+#   +X = operator's right
+#   +Y = away from operator / toward rear rail
+#   +Z = up, away from deck
+#
+# Measure A1/A2, tip pickup, disposal, and vial coordinates before using it on
+# a physical setup.
+
+labware:
+  well_plate_holder:
+    load_name: ursa_wellplate_holder
+    name: panda_well_plate_holder_deck_origin
+    location:
+      x: 72.0
+      y: 34.0
+      z: 5.0
+    well_plate:
+      name: plate
+      model_name: panda_96_wellplate_deck_origin
+      rows: 8
+      columns: 12
+      length: 127.8
+      width: 85.5
+      height: 14.4
+      calibration:
+        a1: { x: 92.0, y: 62.0 }
+        a2: { x: 92.0, y: 71.0 }
+      x_offset: 9.0
+      y_offset: 9.0
+      capacity_ul: 360.0
+      working_volume_ul: 300.0
+
+  tip_rack_left:
+    load_name: ursa_tip_rack
+    name: panda_tip_rack_left_deck_origin
+    rows: 2
+    columns: 15
+    pickup_z: 43.0
+    drop_z: 34.0
+    calibration:
+      a1: { x: 168.0, y: 58.0 }
+      a2: { x: 168.0, y: 66.5 }
+    x_offset: 8.5
+    y_offset: 8.5
+
+  tip_rack_right:
+    load_name: ursa_tip_rack
+    name: panda_tip_rack_right_deck_origin
+    rows: 2
+    columns: 15
+    pickup_z: 43.0
+    drop_z: 34.0
+    calibration:
+      a1: { x: 236.0, y: 58.0 }
+      a2: { x: 236.0, y: 66.5 }
+    x_offset: 8.5
+    y_offset: 8.5
+
+  tip_disposal:
+    type: tip_disposal
+    name: panda_tip_disposal_deck_origin
+    model_name: panda_black_tip_disposal
+    length: 58.0
+    width: 150.0
+    height: 38.0
+    location:
+      x: 306.0
+      y: 118.0
+      z: 38.0
+    slots:
+      discard:
+        description: Estimated center of the open black disposal bin.
+        supported_labware_types: [pipette_tip]
+        location:
+          x: 306.0
+          y: 118.0
+          z: 38.0
+
+  vial_holder:
+    load_name: ursa_vial_holder
+    name: panda_vial_holder_deck_origin
+    location:
+      x: 366.0
+      y: 154.0
+      z: 50.0
+    vials:
+      vial_1:
+        model_name: placeholder_20ml_vial
+        height: 57.0
+        diameter: 28.0
+        location: { x: 366.0, y: 42.0 }
+        capacity_ul: 20000.0
+        working_volume_ul: 20000.0
+      vial_2:
+        model_name: placeholder_20ml_vial
+        height: 57.0
+        diameter: 28.0
+        location: { x: 366.0, y: 70.0 }
+        capacity_ul: 20000.0
+        working_volume_ul: 20000.0
+      vial_3:
+        model_name: placeholder_20ml_vial
+        height: 57.0
+        diameter: 28.0
+        location: { x: 366.0, y: 98.0 }
+        capacity_ul: 20000.0
+        working_volume_ul: 20000.0
+      vial_4:
+        model_name: placeholder_20ml_vial
+        height: 57.0
+        diameter: 28.0
+        location: { x: 366.0, y: 126.0 }
+        capacity_ul: 20000.0
+        working_volume_ul: 20000.0
+      vial_5:
+        model_name: placeholder_20ml_vial
+        height: 57.0
+        diameter: 28.0
+        location: { x: 366.0, y: 154.0 }
+        capacity_ul: 20000.0
+        working_volume_ul: 20000.0
+      vial_6:
+        model_name: placeholder_20ml_vial
+        height: 57.0
+        diameter: 28.0
+        location: { x: 366.0, y: 182.0 }
+        capacity_ul: 20000.0
+        working_volume_ul: 20000.0
+      vial_7:
+        model_name: placeholder_20ml_vial
+        height: 57.0
+        diameter: 28.0
+        location: { x: 366.0, y: 210.0 }
+        capacity_ul: 20000.0
+        working_volume_ul: 20000.0
+      vial_8:
+        model_name: placeholder_20ml_vial
+        height: 57.0
+        diameter: 28.0
+        location: { x: 366.0, y: 238.0 }
+        capacity_ul: 20000.0
+        working_volume_ul: 20000.0
+      vial_9:
+        model_name: placeholder_20ml_vial
+        height: 57.0
+        diameter: 28.0
+        location: { x: 366.0, y: 266.0 }
+        capacity_ul: 20000.0
+        working_volume_ul: 20000.0
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/deck/panda_deck.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Protocol YAML</h4>
+        <a href="../../files/imaging_demo.yaml" download aria-label="Download Protocol YAML">Download</a></div>
+      <details><summary title="View YAML"><code>imaging_demo.yaml</code></summary>
+        <pre tabindex="0" aria-label="Protocol YAML contents"><code># PANDA imaging bring-up: move, shine a light, take a picture.
+#
+# Pair with gantry/cub_xl_panda_imaging.yaml and deck/panda_deck.yaml.
+# Dry-run ready as checked in (all instruments offline: capture writes
+# placeholder PNGs under ~/.cubos/images, set_lights simulates); flip the
+# gantry YAML's offline flags for the real bench.
+#
+#   python -m cubos.tools.run_protocol \
+#     configs/gantry/cub_xl_panda_imaging.yaml \
+#     configs/deck/panda_deck.yaml \
+#     configs/protocol/panda/imaging_demo.yaml \
+#     [--mock]
+#
+# The explicit three-step sequence (move -&gt; set_lights -&gt; capture) and the
+# one-step image_well below produce the same kind of shot; image_well adds
+# the descent to a focus plane (image_height, mm above the well rim) and
+# guaranteed lights-off + retract even on failure. Tune image_height to the
+# camera's focus standoff before trusting the framing.
+
+protocol:
+  - home:
+
+  # -- Explicit form: move, shine a light, take a picture -----------------
+  - move:
+      instrument: camera
+      position: well_plate_holder.plate.A1
+
+  - set_lights:
+      instrument: lights
+      channel: white
+      brightness: 5
+
+  - capture:
+      instrument: camera
+      label: a1_white5
+      position: well_plate_holder.plate.A1
+
+  - set_lights:
+      instrument: lights
+      all_off: true
+
+  # -- Packaged form: same sequence plus focus descent and cleanup --------
+  # lights defaults to the gantry's lighting instrument; pass `lights: none`
+  # to image with ambient light.
+  - image_well:
+      camera: camera
+      well: well_plate_holder.plate.B1
+      image_height: 30.0
+      label: b1_standard
+
+  # Curvature Z-stack (contact red/blue lights at 50%, 11 planes x 0.2 mm):
+  # uncomment when contact-angle imaging is wanted.
+  # - image_well:
+  #     camera: camera
+  #     well: well_plate_holder.plate.B2
+  #     image_height: 30.0
+  #     mode: curvature
+  #     label: b2_curvature
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/imaging_demo.yaml">Pinned source on GitHub</a></details>
+    </li></ul>
+      </section>
+      <div class="setup-visual"><section class="deck-view" aria-labelledby="deck-title" id="deck">
+    <header class="dv-head"><h3 id="deck-title">Deck layout</h3><span>Top view</span></header>
+    <svg class="dv-map" viewBox="0 0 504.67 391" role="group" aria-labelledby="dv-title dv-desc">
+      <title id="dv-title">Deck layout in millimetres</title><desc id="dv-desc">The gantry working area and 5 labware groups, shown at their configured XY coordinates. Diamonds mark protocol targets.</desc>
+      <rect class="dv-envelope" x="45" y="27" width="434.67" height="326"/>
+    <g class="dv-grid" aria-hidden="true"><path d="M45 353V27"/><text x="45" y="369" text-anchor="middle">0</text><path d="M153.67 353V27"/><text x="153.67" y="369" text-anchor="middle">100</text><path d="M262.33 353V27"/><text x="262.33" y="369" text-anchor="middle">200</text><path d="M371 353V27"/><text x="371" y="369" text-anchor="middle">300</text><path d="M479.67 353V27"/><text x="479.67" y="369" text-anchor="middle">400</text><path d="M45 353H479.67"/><text x="38" y="357" text-anchor="end">0</text><path d="M45 244.33H479.67"/><text x="38" y="248.33" text-anchor="end">100</text><path d="M45 135.67H479.67"/><text x="38" y="139.67" text-anchor="end">200</text><path d="M45 27H479.67"/><text x="38" y="31" text-anchor="end">300</text>
+    <text x="262.33" y="390" text-anchor="middle">X (mm)</text>
+    <text x="8" y="17">Y (mm)</text></g><g class="dv-item dv-plate" data-dv-item="0" tabindex="0" role="button" aria-label="Inspect Well plate holder"><title>Well plate holder</title>
+    <rect class="dv-group" x="140.97" y="174.05" width="76.46" height="115.58" rx="3"/><circle cx="144.97" cy="285.63" r="2.7"><title>plate.A1 · X 92 mm · Y 62 mm</title></circle><circle cx="144.97" cy="275.85" r="2.7"><title>plate.A2 · X 92 mm · Y 71 mm</title></circle><circle cx="144.97" cy="266.07" r="2.7"><title>plate.A3 · X 92 mm · Y 80 mm</title></circle><circle cx="144.97" cy="256.29" r="2.7"><title>plate.A4 · X 92 mm · Y 89 mm</title></circle><circle cx="144.97" cy="246.51" r="2.7"><title>plate.A5 · X 92 mm · Y 98 mm</title></circle><circle cx="144.97" cy="236.73" r="2.7"><title>plate.A6 · X 92 mm · Y 107 mm</title></circle><circle cx="144.97" cy="226.95" r="2.7"><title>plate.A7 · X 92 mm · Y 116 mm</title></circle><circle cx="144.97" cy="217.17" r="2.7"><title>plate.A8 · X 92 mm · Y 125 mm</title></circle><circle cx="144.97" cy="207.39" r="2.7"><title>plate.A9 · X 92 mm · Y 134 mm</title></circle><circle cx="144.97" cy="197.61" r="2.7"><title>plate.A10 · X 92 mm · Y 143 mm</title></circle><circle cx="144.97" cy="187.83" r="2.7"><title>plate.A11 · X 92 mm · Y 152 mm</title></circle><circle cx="144.97" cy="178.05" r="2.7"><title>plate.A12 · X 92 mm · Y 161 mm</title></circle><circle cx="154.75" cy="285.63" r="2.7"><title>plate.B1 · X 101 mm · Y 62 mm</title></circle><circle cx="154.75" cy="275.85" r="2.7"><title>plate.B2 · X 101 mm · Y 71 mm</title></circle><circle cx="154.75" cy="266.07" r="2.7"><title>plate.B3 · X 101 mm · Y 80 mm</title></circle><circle cx="154.75" cy="256.29" r="2.7"><title>plate.B4 · X 101 mm · Y 89 mm</title></circle><circle cx="154.75" cy="246.51" r="2.7"><title>plate.B5 · X 101 mm · Y 98 mm</title></circle><circle cx="154.75" cy="236.73" r="2.7"><title>plate.B6 · X 101 mm · Y 107 mm</title></circle><circle cx="154.75" cy="226.95" r="2.7"><title>plate.B7 · X 101 mm · Y 116 mm</title></circle><circle cx="154.75" cy="217.17" r="2.7"><title>plate.B8 · X 101 mm · Y 125 mm</title></circle><circle cx="154.75" cy="207.39" r="2.7"><title>plate.B9 · X 101 mm · Y 134 mm</title></circle><circle cx="154.75" cy="197.61" r="2.7"><title>plate.B10 · X 101 mm · Y 143 mm</title></circle><circle cx="154.75" cy="187.83" r="2.7"><title>plate.B11 · X 101 mm · Y 152 mm</title></circle><circle cx="154.75" cy="178.05" r="2.7"><title>plate.B12 · X 101 mm · Y 161 mm</title></circle><circle cx="164.53" cy="285.63" r="2.7"><title>plate.C1 · X 110 mm · Y 62 mm</title></circle><circle cx="164.53" cy="275.85" r="2.7"><title>plate.C2 · X 110 mm · Y 71 mm</title></circle><circle cx="164.53" cy="266.07" r="2.7"><title>plate.C3 · X 110 mm · Y 80 mm</title></circle><circle cx="164.53" cy="256.29" r="2.7"><title>plate.C4 · X 110 mm · Y 89 mm</title></circle><circle cx="164.53" cy="246.51" r="2.7"><title>plate.C5 · X 110 mm · Y 98 mm</title></circle><circle cx="164.53" cy="236.73" r="2.7"><title>plate.C6 · X 110 mm · Y 107 mm</title></circle><circle cx="164.53" cy="226.95" r="2.7"><title>plate.C7 · X 110 mm · Y 116 mm</title></circle><circle cx="164.53" cy="217.17" r="2.7"><title>plate.C8 · X 110 mm · Y 125 mm</title></circle><circle cx="164.53" cy="207.39" r="2.7"><title>plate.C9 · X 110 mm · Y 134 mm</title></circle><circle cx="164.53" cy="197.61" r="2.7"><title>plate.C10 · X 110 mm · Y 143 mm</title></circle><circle cx="164.53" cy="187.83" r="2.7"><title>plate.C11 · X 110 mm · Y 152 mm</title></circle><circle cx="164.53" cy="178.05" r="2.7"><title>plate.C12 · X 110 mm · Y 161 mm</title></circle><circle cx="174.31" cy="285.63" r="2.7"><title>plate.D1 · X 119 mm · Y 62 mm</title></circle><circle cx="174.31" cy="275.85" r="2.7"><title>plate.D2 · X 119 mm · Y 71 mm</title></circle><circle cx="174.31" cy="266.07" r="2.7"><title>plate.D3 · X 119 mm · Y 80 mm</title></circle><circle cx="174.31" cy="256.29" r="2.7"><title>plate.D4 · X 119 mm · Y 89 mm</title></circle><circle cx="174.31" cy="246.51" r="2.7"><title>plate.D5 · X 119 mm · Y 98 mm</title></circle><circle cx="174.31" cy="236.73" r="2.7"><title>plate.D6 · X 119 mm · Y 107 mm</title></circle><circle cx="174.31" cy="226.95" r="2.7"><title>plate.D7 · X 119 mm · Y 116 mm</title></circle><circle cx="174.31" cy="217.17" r="2.7"><title>plate.D8 · X 119 mm · Y 125 mm</title></circle><circle cx="174.31" cy="207.39" r="2.7"><title>plate.D9 · X 119 mm · Y 134 mm</title></circle><circle cx="174.31" cy="197.61" r="2.7"><title>plate.D10 · X 119 mm · Y 143 mm</title></circle><circle cx="174.31" cy="187.83" r="2.7"><title>plate.D11 · X 119 mm · Y 152 mm</title></circle><circle cx="174.31" cy="178.05" r="2.7"><title>plate.D12 · X 119 mm · Y 161 mm</title></circle><circle cx="184.09" cy="285.63" r="2.7"><title>plate.E1 · X 128 mm · Y 62 mm</title></circle><circle cx="184.09" cy="275.85" r="2.7"><title>plate.E2 · X 128 mm · Y 71 mm</title></circle><circle cx="184.09" cy="266.07" r="2.7"><title>plate.E3 · X 128 mm · Y 80 mm</title></circle><circle cx="184.09" cy="256.29" r="2.7"><title>plate.E4 · X 128 mm · Y 89 mm</title></circle><circle cx="184.09" cy="246.51" r="2.7"><title>plate.E5 · X 128 mm · Y 98 mm</title></circle><circle cx="184.09" cy="236.73" r="2.7"><title>plate.E6 · X 128 mm · Y 107 mm</title></circle><circle cx="184.09" cy="226.95" r="2.7"><title>plate.E7 · X 128 mm · Y 116 mm</title></circle><circle cx="184.09" cy="217.17" r="2.7"><title>plate.E8 · X 128 mm · Y 125 mm</title></circle><circle cx="184.09" cy="207.39" r="2.7"><title>plate.E9 · X 128 mm · Y 134 mm</title></circle><circle cx="184.09" cy="197.61" r="2.7"><title>plate.E10 · X 128 mm · Y 143 mm</title></circle><circle cx="184.09" cy="187.83" r="2.7"><title>plate.E11 · X 128 mm · Y 152 mm</title></circle><circle cx="184.09" cy="178.05" r="2.7"><title>plate.E12 · X 128 mm · Y 161 mm</title></circle><circle cx="193.87" cy="285.63" r="2.7"><title>plate.F1 · X 137 mm · Y 62 mm</title></circle><circle cx="193.87" cy="275.85" r="2.7"><title>plate.F2 · X 137 mm · Y 71 mm</title></circle><circle cx="193.87" cy="266.07" r="2.7"><title>plate.F3 · X 137 mm · Y 80 mm</title></circle><circle cx="193.87" cy="256.29" r="2.7"><title>plate.F4 · X 137 mm · Y 89 mm</title></circle><circle cx="193.87" cy="246.51" r="2.7"><title>plate.F5 · X 137 mm · Y 98 mm</title></circle><circle cx="193.87" cy="236.73" r="2.7"><title>plate.F6 · X 137 mm · Y 107 mm</title></circle><circle cx="193.87" cy="226.95" r="2.7"><title>plate.F7 · X 137 mm · Y 116 mm</title></circle><circle cx="193.87" cy="217.17" r="2.7"><title>plate.F8 · X 137 mm · Y 125 mm</title></circle><circle cx="193.87" cy="207.39" r="2.7"><title>plate.F9 · X 137 mm · Y 134 mm</title></circle><circle cx="193.87" cy="197.61" r="2.7"><title>plate.F10 · X 137 mm · Y 143 mm</title></circle><circle cx="193.87" cy="187.83" r="2.7"><title>plate.F11 · X 137 mm · Y 152 mm</title></circle><circle cx="193.87" cy="178.05" r="2.7"><title>plate.F12 · X 137 mm · Y 161 mm</title></circle><circle cx="203.65" cy="285.63" r="2.7"><title>plate.G1 · X 146 mm · Y 62 mm</title></circle><circle cx="203.65" cy="275.85" r="2.7"><title>plate.G2 · X 146 mm · Y 71 mm</title></circle><circle cx="203.65" cy="266.07" r="2.7"><title>plate.G3 · X 146 mm · Y 80 mm</title></circle><circle cx="203.65" cy="256.29" r="2.7"><title>plate.G4 · X 146 mm · Y 89 mm</title></circle><circle cx="203.65" cy="246.51" r="2.7"><title>plate.G5 · X 146 mm · Y 98 mm</title></circle><circle cx="203.65" cy="236.73" r="2.7"><title>plate.G6 · X 146 mm · Y 107 mm</title></circle><circle cx="203.65" cy="226.95" r="2.7"><title>plate.G7 · X 146 mm · Y 116 mm</title></circle><circle cx="203.65" cy="217.17" r="2.7"><title>plate.G8 · X 146 mm · Y 125 mm</title></circle><circle cx="203.65" cy="207.39" r="2.7"><title>plate.G9 · X 146 mm · Y 134 mm</title></circle><circle cx="203.65" cy="197.61" r="2.7"><title>plate.G10 · X 146 mm · Y 143 mm</title></circle><circle cx="203.65" cy="187.83" r="2.7"><title>plate.G11 · X 146 mm · Y 152 mm</title></circle><circle cx="203.65" cy="178.05" r="2.7"><title>plate.G12 · X 146 mm · Y 161 mm</title></circle><circle cx="213.43" cy="285.63" r="2.7"><title>plate.H1 · X 155 mm · Y 62 mm</title></circle><circle cx="213.43" cy="275.85" r="2.7"><title>plate.H2 · X 155 mm · Y 71 mm</title></circle><circle cx="213.43" cy="266.07" r="2.7"><title>plate.H3 · X 155 mm · Y 80 mm</title></circle><circle cx="213.43" cy="256.29" r="2.7"><title>plate.H4 · X 155 mm · Y 89 mm</title></circle><circle cx="213.43" cy="246.51" r="2.7"><title>plate.H5 · X 155 mm · Y 98 mm</title></circle><circle cx="213.43" cy="236.73" r="2.7"><title>plate.H6 · X 155 mm · Y 107 mm</title></circle><circle cx="213.43" cy="226.95" r="2.7"><title>plate.H7 · X 155 mm · Y 116 mm</title></circle><circle cx="213.43" cy="217.17" r="2.7"><title>plate.H8 · X 155 mm · Y 125 mm</title></circle><circle cx="213.43" cy="207.39" r="2.7"><title>plate.H9 · X 155 mm · Y 134 mm</title></circle><circle cx="213.43" cy="197.61" r="2.7"><title>plate.H10 · X 155 mm · Y 143 mm</title></circle><circle cx="213.43" cy="187.83" r="2.7"><title>plate.H11 · X 155 mm · Y 152 mm</title></circle><circle cx="213.43" cy="178.05" r="2.7"><title>plate.H12 · X 155 mm · Y 161 mm</title></circle><text x="179.2" y="169.05" text-anchor="middle">Well plate holder</text></g><g class="dv-item dv-tips" data-dv-item="1" tabindex="0" role="button" aria-label="Inspect Tip rack left"><title>Tip rack left</title>
+    <rect class="dv-group" x="223.56" y="156.66" width="17.24" height="137.31" rx="3"/><circle cx="227.56" cy="289.97" r="2.7"><title>A1 · X 168 mm · Y 58 mm</title></circle><circle cx="227.56" cy="280.74" r="2.7"><title>A2 · X 168 mm · Y 66.5 mm</title></circle><circle cx="227.56" cy="271.5" r="2.7"><title>A3 · X 168 mm · Y 75 mm</title></circle><circle cx="227.56" cy="262.26" r="2.7"><title>A4 · X 168 mm · Y 83.5 mm</title></circle><circle cx="227.56" cy="253.03" r="2.7"><title>A5 · X 168 mm · Y 92 mm</title></circle><circle cx="227.56" cy="243.79" r="2.7"><title>A6 · X 168 mm · Y 100.5 mm</title></circle><circle cx="227.56" cy="234.55" r="2.7"><title>A7 · X 168 mm · Y 109 mm</title></circle><circle cx="227.56" cy="225.32" r="2.7"><title>A8 · X 168 mm · Y 117.5 mm</title></circle><circle cx="227.56" cy="216.08" r="2.7"><title>A9 · X 168 mm · Y 126 mm</title></circle><circle cx="227.56" cy="206.84" r="2.7"><title>A10 · X 168 mm · Y 134.5 mm</title></circle><circle cx="227.56" cy="197.61" r="2.7"><title>A11 · X 168 mm · Y 143 mm</title></circle><circle cx="227.56" cy="188.37" r="2.7"><title>A12 · X 168 mm · Y 151.5 mm</title></circle><circle cx="227.56" cy="179.13" r="2.7"><title>A13 · X 168 mm · Y 160 mm</title></circle><circle cx="227.56" cy="169.9" r="2.7"><title>A14 · X 168 mm · Y 168.5 mm</title></circle><circle cx="227.56" cy="160.66" r="2.7"><title>A15 · X 168 mm · Y 177 mm</title></circle><circle cx="236.8" cy="289.97" r="2.7"><title>B1 · X 176.5 mm · Y 58 mm</title></circle><circle cx="236.8" cy="280.74" r="2.7"><title>B2 · X 176.5 mm · Y 66.5 mm</title></circle><circle cx="236.8" cy="271.5" r="2.7"><title>B3 · X 176.5 mm · Y 75 mm</title></circle><circle cx="236.8" cy="262.26" r="2.7"><title>B4 · X 176.5 mm · Y 83.5 mm</title></circle><circle cx="236.8" cy="253.03" r="2.7"><title>B5 · X 176.5 mm · Y 92 mm</title></circle><circle cx="236.8" cy="243.79" r="2.7"><title>B6 · X 176.5 mm · Y 100.5 mm</title></circle><circle cx="236.8" cy="234.55" r="2.7"><title>B7 · X 176.5 mm · Y 109 mm</title></circle><circle cx="236.8" cy="225.32" r="2.7"><title>B8 · X 176.5 mm · Y 117.5 mm</title></circle><circle cx="236.8" cy="216.08" r="2.7"><title>B9 · X 176.5 mm · Y 126 mm</title></circle><circle cx="236.8" cy="206.84" r="2.7"><title>B10 · X 176.5 mm · Y 134.5 mm</title></circle><circle cx="236.8" cy="197.61" r="2.7"><title>B11 · X 176.5 mm · Y 143 mm</title></circle><circle cx="236.8" cy="188.37" r="2.7"><title>B12 · X 176.5 mm · Y 151.5 mm</title></circle><circle cx="236.8" cy="179.13" r="2.7"><title>B13 · X 176.5 mm · Y 160 mm</title></circle><circle cx="236.8" cy="169.9" r="2.7"><title>B14 · X 176.5 mm · Y 168.5 mm</title></circle><circle cx="236.8" cy="160.66" r="2.7"><title>B15 · X 176.5 mm · Y 177 mm</title></circle><text x="232.18" y="151.66" text-anchor="middle">Left tips</text></g><g class="dv-item dv-tips" data-dv-item="2" tabindex="0" role="button" aria-label="Inspect Tip rack right"><title>Tip rack right</title>
+    <rect class="dv-group" x="297.45" y="156.66" width="17.24" height="137.31" rx="3"/><circle cx="301.45" cy="289.97" r="2.7"><title>A1 · X 236 mm · Y 58 mm</title></circle><circle cx="301.45" cy="280.74" r="2.7"><title>A2 · X 236 mm · Y 66.5 mm</title></circle><circle cx="301.45" cy="271.5" r="2.7"><title>A3 · X 236 mm · Y 75 mm</title></circle><circle cx="301.45" cy="262.26" r="2.7"><title>A4 · X 236 mm · Y 83.5 mm</title></circle><circle cx="301.45" cy="253.03" r="2.7"><title>A5 · X 236 mm · Y 92 mm</title></circle><circle cx="301.45" cy="243.79" r="2.7"><title>A6 · X 236 mm · Y 100.5 mm</title></circle><circle cx="301.45" cy="234.55" r="2.7"><title>A7 · X 236 mm · Y 109 mm</title></circle><circle cx="301.45" cy="225.32" r="2.7"><title>A8 · X 236 mm · Y 117.5 mm</title></circle><circle cx="301.45" cy="216.08" r="2.7"><title>A9 · X 236 mm · Y 126 mm</title></circle><circle cx="301.45" cy="206.84" r="2.7"><title>A10 · X 236 mm · Y 134.5 mm</title></circle><circle cx="301.45" cy="197.61" r="2.7"><title>A11 · X 236 mm · Y 143 mm</title></circle><circle cx="301.45" cy="188.37" r="2.7"><title>A12 · X 236 mm · Y 151.5 mm</title></circle><circle cx="301.45" cy="179.13" r="2.7"><title>A13 · X 236 mm · Y 160 mm</title></circle><circle cx="301.45" cy="169.9" r="2.7"><title>A14 · X 236 mm · Y 168.5 mm</title></circle><circle cx="301.45" cy="160.66" r="2.7"><title>A15 · X 236 mm · Y 177 mm</title></circle><circle cx="310.69" cy="289.97" r="2.7"><title>B1 · X 244.5 mm · Y 58 mm</title></circle><circle cx="310.69" cy="280.74" r="2.7"><title>B2 · X 244.5 mm · Y 66.5 mm</title></circle><circle cx="310.69" cy="271.5" r="2.7"><title>B3 · X 244.5 mm · Y 75 mm</title></circle><circle cx="310.69" cy="262.26" r="2.7"><title>B4 · X 244.5 mm · Y 83.5 mm</title></circle><circle cx="310.69" cy="253.03" r="2.7"><title>B5 · X 244.5 mm · Y 92 mm</title></circle><circle cx="310.69" cy="243.79" r="2.7"><title>B6 · X 244.5 mm · Y 100.5 mm</title></circle><circle cx="310.69" cy="234.55" r="2.7"><title>B7 · X 244.5 mm · Y 109 mm</title></circle><circle cx="310.69" cy="225.32" r="2.7"><title>B8 · X 244.5 mm · Y 117.5 mm</title></circle><circle cx="310.69" cy="216.08" r="2.7"><title>B9 · X 244.5 mm · Y 126 mm</title></circle><circle cx="310.69" cy="206.84" r="2.7"><title>B10 · X 244.5 mm · Y 134.5 mm</title></circle><circle cx="310.69" cy="197.61" r="2.7"><title>B11 · X 244.5 mm · Y 143 mm</title></circle><circle cx="310.69" cy="188.37" r="2.7"><title>B12 · X 244.5 mm · Y 151.5 mm</title></circle><circle cx="310.69" cy="179.13" r="2.7"><title>B13 · X 244.5 mm · Y 160 mm</title></circle><circle cx="310.69" cy="169.9" r="2.7"><title>B14 · X 244.5 mm · Y 168.5 mm</title></circle><circle cx="310.69" cy="160.66" r="2.7"><title>B15 · X 244.5 mm · Y 177 mm</title></circle><text x="306.07" y="151.66" text-anchor="middle">Right tips</text></g><g class="dv-item dv-disposal" data-dv-item="3" tabindex="0" role="button" aria-label="Inspect Tip disposal"><title>Tip disposal</title>
+    <circle cx="377.52" cy="224.77" r="4.7"><title>discard · X 306 mm · Y 118 mm</title></circle><text x="385.52" y="228.77" text-anchor="start">Tip disposal</text></g><g class="dv-item dv-vial" data-dv-item="4" tabindex="0" role="button" aria-label="Inspect Vial holder"><title>Vial holder</title>
+    <circle cx="442.72" cy="307.36" r="4.7"><title>vial_1 · X 366 mm · Y 42 mm</title></circle><circle cx="442.72" cy="276.93" r="4.7"><title>vial_2 · X 366 mm · Y 70 mm</title></circle><circle cx="442.72" cy="246.51" r="4.7"><title>vial_3 · X 366 mm · Y 98 mm</title></circle><circle cx="442.72" cy="216.08" r="4.7"><title>vial_4 · X 366 mm · Y 126 mm</title></circle><circle cx="442.72" cy="185.65" r="4.7"><title>vial_5 · X 366 mm · Y 154 mm</title></circle><circle cx="442.72" cy="155.23" r="4.7"><title>vial_6 · X 366 mm · Y 182 mm</title></circle><circle cx="442.72" cy="124.8" r="4.7"><title>vial_7 · X 366 mm · Y 210 mm</title></circle><circle cx="442.72" cy="94.37" r="4.7"><title>vial_8 · X 366 mm · Y 238 mm</title></circle><circle cx="442.72" cy="63.95" r="4.7"><title>vial_9 · X 366 mm · Y 266 mm</title></circle><text x="434.72" y="189.65" text-anchor="end">Vial holder</text></g>
+      <g class="dv-marks"><path class="dv-mark" data-dv-target="0" d="M144.97 281.63l4 4-4 4-4-4z"><title>well_plate_holder.plate.A1</title></path><path class="dv-mark" data-dv-target="2" d="M154.75 281.63l4 4-4 4-4-4z"><title>well_plate_holder.plate.B1</title></path></g><circle class="dv-focus" r="9" visibility="hidden"/>
+    </svg>
+    <div class="dv-key"><span><i class="dv-labware-key"></i>Labware position</span><span><i class="dv-target-key"></i>Protocol target</span></div>
+    <div class="dv-inspector"><label for="dv-select">Inspect</label><select id="dv-select"><option value="">Entire deck</option>
+<optgroup label="Labware"><option value="item-0" data-count="96">Well plate holder</option><option value="item-1" data-count="30">Tip rack left</option><option value="item-2" data-count="30">Tip rack right</option><option value="item-3" data-count="1">Tip disposal</option><option value="item-4" data-count="9">Vial holder</option></optgroup>
+    <optgroup label="Protocol targets"><option value="target-0" data-cx="144.97" data-cy="285.63" data-x="92" data-y="62">1. Move · well_plate_holder.plate.A1</option><option value="target-1" data-cx="144.97" data-cy="285.63" data-x="92" data-y="62">2. Capture · well_plate_holder.plate.A1</option><option value="target-2" data-cx="154.75" data-cy="285.63" data-x="101" data-y="62">3. Image well · well_plate_holder.plate.B1</option></optgroup></select></div>
+    <output for="dv-select" class="dv-readout" aria-live="polite"></output>
+    <p class="dv-note">This deck uses estimated coordinates from the published imaging example.</p></section></div>
+    </div>
+  </section>
+    <div class="detail-grid"><article class="method"><h2>Method</h2><div class="check-status"><span id="stage-progress" role="status">0 of 3 stages checked</span><button id="clear-progress" hidden>Reset checklist</button></div><ol><li><div class="stage-num">01</div><div><h3>Home</h3><p>Home the gantry before imaging.</p></div><input type="checkbox" data-stage="0" aria-label="Mark Home as checked"></li><li><div class="stage-num">02</div><div><h3>Capture A1</h3><p>Move the camera to A1, set white light to brightness 5, and capture an image labeled a1_white5.</p></div><input type="checkbox" data-stage="1" aria-label="Mark Capture A1 as checked"></li><li><div class="stage-num">03</div><div><h3>Capture B1</h3><p>Run image_well at B1 with a 30 mm image height. The command handles lights-off and retract cleanup.</p></div><input type="checkbox" data-stage="2" aria-label="Mark Capture B1 as checked"></li></ol>
+    <h2>Validation notes</h2><p>Dry-run ready. Physical camera focus and framing require local verification.</p></article>
+    <aside class="setup"><h2>Equipment</h2><ul class="plain"><li>CubXL/PANDA gantry</li><li>Camera</li><li>White-light channel</li></ul><h2>Materials</h2><ul class="plain"><li>Dry well plate or imaging target</li></ul><h2>Source</h2><p><a href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/imaging_demo.yaml">View revision <code>6e5cffe</code></a></p><p><a href="https://github.com/Ursa-Laboratories/CubOS/commits/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/imaging_demo.yaml">Version history</a></p></aside></div></main><footer class="foot"><div class="shell foot-inner"><a href="https://www.ursalabs.ai/">Ursa Labs</a>
+    <a href="https://github.com/Ursa-Laboratories/CubOS_Protocol_Library">Protocol library on GitHub</a><a href="../../files/CUBOS-LICENSE.txt">MIT license notice</a>
+    <a href="../../contribute/">Contribute a protocol</a></div></footer></body></html>

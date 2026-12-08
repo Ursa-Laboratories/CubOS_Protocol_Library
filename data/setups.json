@@ -1,0 +1,38 @@
+{
+  "panda-imaging-demo": {
+    "gantry": "configs/gantry/cub_xl_panda_imaging.yaml",
+    "deck": "configs/deck/panda_deck.yaml",
+    "note": "This deck uses estimated coordinates from the published imaging example."
+  },
+  "water-well-rinse": {
+    "gantry": "configs/gantry/cub_xl_panda_pipetting_mock.yaml",
+    "deck": "configs/deck/panda_imported_deck_pipetting_mock.yaml",
+    "note": "The mock setup selects stock and waste vials from the fluid inventory at runtime. The map shows the fixed targets.",
+    "fluids": "configs/deck/panda_initial_fluids.yaml"
+  },
+  "panda-position-tour": {
+    "gantry": "configs/gantry/cub_xl_panda_home_origin_full.yaml",
+    "deck": "configs/deck/panda_imported_deck.yaml",
+    "note": "The tour visits imported PANDA coordinates with the zero-offset camera mount."
+  },
+  "panda-safe-move": {
+    "gantry": "configs/gantry/cub_xl_panda_home_origin.yaml",
+    "deck": "configs/deck/panda_bringup_deck.yaml",
+    "note": "The bring-up deck contains no labware. The protocol defines a single near-home XY target."
+  },
+  "filmetrics-noncontact-scan": {
+    "gantry": "configs/gantry/cub_filmetrics.yaml",
+    "deck": "configs/deck/filmetrics_deck.yaml",
+    "note": "The scan visits all 96 wells in row-major order, starting at A1."
+  },
+  "offline-pipette-transfer": {
+    "gantry": "tests/fixtures/configs/pipette_tip_transfer/gantry.yaml",
+    "deck": "tests/fixtures/configs/pipette_tip_transfer/deck.yaml",
+    "note": "Coordinates come from the offline simulation fixture."
+  },
+  "offline-multi-dispense": {
+    "gantry": "tests/fixtures/configs/pipette_tip_transfer/gantry.yaml",
+    "deck": "tests/fixtures/configs/pipette_tip_transfer/deck.yaml",
+    "note": "Coordinates come from the offline simulation fixture."
+  }
+}

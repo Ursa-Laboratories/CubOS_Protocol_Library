@@ -1,0 +1,413 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PANDA position tour · CUB protocols</title><meta name="description" content="A hover-only bring-up tour that visits representative deck targets without aspirating or dispensing."><link rel="canonical" href="https://protocols.ursalabs.ai/p/panda-position-tour/">
+    <link rel="icon" href="../../assets/favicon.svg"><link rel="stylesheet" href="../../library.css"><link rel="stylesheet" href="../../deck-view.css"><script src="../../deck-view.js" defer></script><script src="../../app.js" defer></script></head><body>
+    <a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell top-inner">
+    <a class="identity" href="../../" aria-label="Ursa Protocols home"><img src="../../assets/ursa-wordmark.svg" alt="Ursa" width="81" height="26"><span>Protocols</span></a>
+    <nav aria-label="Main navigation"><a class="library-nav" href="../../">Library</a><a class="btn primary" href="../../contribute/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Contribute</a></nav>
+  </div></header><main id="main" class="shell detail" data-protocol="panda-position-tour" data-revision="6e5cffe"><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Library</a><span>/</span><a href="../../?category=Dry%20bring-up">Dry bring-up</a></nav>
+    <div class="detail-head"><div><p class="kind">Dry bring-up</p><h1>PANDA position tour</h1><p class="intro">A hover-only bring-up tour that visits representative deck targets without aspirating or dispensing.</p><div class="byline">Ursa Labs <span>·</span> <span>Source snapshot date: November 22, 2026</span></div></div><div aria-hidden="true" class="diagram move"><div class="glyph"><i></i><i></i><i></i></div></div></div>
+    <div class="detail-actions"><a class="btn primary" href="../../files/position_tour.yaml" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download protocol</a><button class="save btn secondary" type="button" data-save="panda-position-tour" data-title="PANDA position tour"
+    aria-label="Save PANDA position tour" aria-pressed="false" title="Save protocol"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Save protocol</span></button><button id="share" class="btn secondary"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 16H4V4h12v1"/></svg>Copy link</button><a class="textlink" href="../../contribute/?from=panda-position-tour">Adapt protocol</a></div>
+    <section class="protocol-setup" aria-labelledby="setup-heading" id="setup">
+    <h2 id="setup-heading">Protocol setup</h2>
+    <div class="protocol-setup-grid">
+      <section class="setup-files" aria-labelledby="config-files-heading"><h3 id="config-files-heading">Configuration files</h3>
+        <ul class="yaml-files"><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Gantry YAML</h4>
+        <a href="../../files/setup/configs/gantry/cub_xl_panda_home_origin_full.yaml" download aria-label="Download Gantry YAML">Download</a></div>
+      <details><summary title="View YAML"><code>cub_xl_panda_home_origin_full.yaml</code></summary>
+        <pre tabindex="0" aria-label="Gantry YAML contents"><code># GENERATED FILE -- do not hand-edit. See panda_imported_deck.yaml's header.
+#
+# This is gantry/cub_xl_panda_home_origin.yaml plus a `pipette` instrument
+# entry derived from PANDA-BEAR's tools.json. CubOS instrument offsets are
+# the NEGATION of the PANDA-BEAR tool offset for x/y; depth is the +z
+# offset unchanged (instrument_mount.py: gantry_x = target_x - offset_x,
+# gantry_z = target_z + depth -- algebraically identical to PANDA-BEAR's
+# gantry = tool_target + tool_offset when offset_cubos = -offset_pandabear).
+
+cnc:
+  factory_z_travel_mm: 100.0
+  safe_z: -5.0
+  y_axis_motion: head
+gantry_type: cub_xl
+grbl_settings:
+  dir_invert_mask: 1
+  homing_dir_mask: 0
+  homing_enable: true
+  max_travel_x: 401.0
+  max_travel_y: 301.0
+  max_travel_z: 85.0
+  status_report: 0
+  steps_per_mm_x: 400.0
+  steps_per_mm_y: 400.0
+  steps_per_mm_z: 400.0
+instruments:
+  camera:
+    depth: 0.0
+    offline: true
+    offset_x: 0.0
+    offset_y: 0.0
+    type: camera
+    vendor: mount_only
+  pipette:
+    depth: 100.0
+    offline: true
+    offset_x: 115.9
+    offset_y: 6.1
+    pipette_model: p300_single_gen2
+    port: ''
+    type: pipette
+    vendor: opentrons
+  potentiostat:
+    channel: 0
+    depth: 100.0
+    offline: true
+    offset_x: -56.7
+    offset_y: 3.8
+    port: ''
+    type: potentiostat
+    vendor: admiral
+  vial_capper_decapper:
+    capture_retries: 2
+    capture_settle_s: 1.0
+    depth: 61.5
+    engage_depth_mm: -15.0
+    offline: true
+    offset_x: 62.9
+    offset_y: 5.1
+    port: ''
+    type: capper
+    vendor: pawduino
+origin_policy: home_origin
+serial_port: /dev/ttyUSB0
+working_volume:
+  x_max: 0.0
+  x_min: -401.0
+  y_max: 0.0
+  y_min: -301.0
+  z_max: 0.0
+  z_min: -85.0
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/gantry/cub_xl_panda_home_origin_full.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Deck YAML</h4>
+        <a href="../../files/setup/configs/deck/panda_imported_deck.yaml" download aria-label="Download Deck YAML">Download</a></div>
+      <details><summary title="View YAML"><code>panda_imported_deck.yaml</code></summary>
+        <pre tabindex="0" aria-label="Deck YAML contents"><code># GENERATED FILE -- do not hand-edit. Regenerate with:
+#   python -m cubos.tools.import_panda_bear &lt;db_path&gt; [--resolutions ...] [--out-dir ...]
+#
+# Imported from a PANDA-BEAR production SQLite snapshot (read-only; see
+# panda_import_report.json next to this file for the source DB path/hash
+# and the full conflict report).
+#
+# Coordinates are CubOS home-origin GANTRY-frame values, not instrument-
+# frame: gantry = panda_bear_tool_point + panda_bear_tool_offset (pipette
+# frame for wells/tips/stock/waste vials, electrode frame for e1). See
+# cubos.tools.panda_bear_import.conversion for the exact formula and
+# protocol/panda/position_tour.yaml's header for why the tour hovers with
+# a zero-offset instrument.
+#
+# Vial location.z / well-plate calibration.a1.z are the converted mouth
+# (DB 'top' generated column), matching CubOS's vial/well-plate Z
+# semantics (calibration anchor = labware-surface reference).
+#
+# Positions are NOT guaranteed physically exact -- labware will be moved
+# and positions re-derived after the hardware gate; out-of-envelope
+# coordinates are written as-is with a WARNING in the conflict report,
+# never clamped or blocked.
+
+labware:
+  e1:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -361.0
+      y: -275.8
+      z: -13.0
+    name: e1
+    role: process
+    solution: ebath
+    type: vial
+    working_volume_ul: 20000.0
+  ito_pama_plate:
+    calibration:
+      a1:
+        x: -356.5
+        y: -188.1
+        z: -81.8
+      a2:
+        x: -356.5
+        y: -203.1
+    capacity_ul: 700.0
+    columns: 4
+    name: ito_pama_plate
+    rows: 3
+    type: well_plate
+    working_volume_ul: 700.0
+    x_offset: 15.0
+    y_offset: 15.0
+  s1:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -7.0
+      z: -15.0
+    name: s1
+    role: stock
+    solution: water
+    type: vial
+    working_volume_ul: 20000.0
+  s2:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -40.0
+      z: -15.0
+    name: s2
+    role: stock
+    solution: dmfc
+    type: vial
+    working_volume_ul: 20000.0
+  s3:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -73.0
+      z: -15.0
+    name: s3
+    role: stock
+    solution: electrolyte
+    type: vial
+    working_volume_ul: 20000.0
+  s4:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -106.0
+      z: -15.0
+    name: s4
+    role: stock
+    solution: dmf
+    type: vial
+    working_volume_ul: 20000.0
+  s5:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -139.0
+      z: -15.0
+    name: s5
+    role: stock
+    solution: dmf
+    type: vial
+    working_volume_ul: 20000.0
+  s6:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -172.0
+      z: -15.0
+    name: s6
+    role: stock
+    solution: acn
+    type: vial
+    working_volume_ul: 20000.0
+  tip_disposal:
+    location:
+      x: -188.0
+      y: -183.4
+      z: -69.0
+    name: tip_disposal
+    slots:
+      discard:
+        description: Tiprack drop_coordinates, converted to gantry frame.
+        location:
+          x: -188.0
+          y: -183.4
+          z: -69.0
+        supported_labware_types:
+        - pipette_tip
+    type: tip_disposal
+  tip_rack:
+    calibration:
+      a1:
+        x: -229.0
+        y: -12.4
+        z: -88.8
+      a2:
+        x: -229.0
+        y: -21.4
+    columns: 12
+    drop_z: -69.0
+    name: tip_rack
+    pickup_z: -88.8
+    rows: 2
+    tip_length: 59.3
+    type: tip_rack
+    x_offset: 9.0
+    y_offset: 9.0
+  w1:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -205.0
+      z: -15.0
+    name: w1
+    role: waste
+    solution: wastedmfc
+    type: vial
+    working_volume_ul: 20000.0
+  w2:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -238.0
+      z: -15.0
+    name: w2
+    role: waste
+    solution: waste
+    type: vial
+    working_volume_ul: 20000.0
+  w3:
+    capacity_ul: 20000.0
+    diameter: 28.0
+    height: 57.0
+    location:
+      x: -133.0
+      y: -271.0
+      z: -15.0
+    name: w3
+    role: waste
+    solution: waste
+    type: vial
+    working_volume_ul: 20000.0
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/deck/panda_imported_deck.yaml">Pinned source on GitHub</a></details>
+    </li><li class="yaml-entry">
+      <div class="yaml-heading"><h4>Protocol YAML</h4>
+        <a href="../../files/position_tour.yaml" download aria-label="Download Protocol YAML">Download</a></div>
+      <details><summary title="View YAML"><code>position_tour.yaml</code></summary>
+        <pre tabindex="0" aria-label="Protocol YAML contents"><code># GENERATED FILE -- do not hand-edit. See panda_imported_deck.yaml's header.
+#
+# Hover-only positional tour: home, then visit every imported labware
+# target at the gantry's safe_z (deck-target moves never descend), then
+# home again. No aspirate/dispense/measure -- this is a bring-up sanity
+# tour, not a working protocol.
+#
+# Uses `instrument: camera` (0 offset, 0 depth) for every step, including
+# the electrode-frame e1 vial. The imported deck already stores GANTRY-
+# frame coordinates (see panda_imported_deck.yaml's header), so a
+# zero-offset instrument hovers the gantry reference directly over each
+# stored point. Using `instrument: pipette` here would double-apply the
+# pipette's mounting offset on top of the frame conversion already baked
+# into the deck YAML.
+
+protocol:
+- home: null
+- move:
+    instrument: camera
+    position: ito_pama_plate.A1
+- move:
+    instrument: camera
+    position: ito_pama_plate.C4
+- move:
+    instrument: camera
+    position: tip_rack.A1
+- move:
+    instrument: camera
+    position: tip_rack.B12
+- move:
+    instrument: camera
+    position: s1
+- move:
+    instrument: camera
+    position: s2
+- move:
+    instrument: camera
+    position: s3
+- move:
+    instrument: camera
+    position: s4
+- move:
+    instrument: camera
+    position: s5
+- move:
+    instrument: camera
+    position: s6
+- move:
+    instrument: camera
+    position: w1
+- move:
+    instrument: camera
+    position: w2
+- move:
+    instrument: camera
+    position: w3
+- move:
+    instrument: camera
+    position: e1
+- move:
+    instrument: camera
+    position: tip_disposal.discard
+- home: null
+</code></pre>
+        <a class="yaml-source" href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/position_tour.yaml">Pinned source on GitHub</a></details>
+    </li></ul>
+      </section>
+      <div class="setup-visual"><section class="deck-view" aria-labelledby="deck-title" id="deck">
+    <header class="dv-head"><h3 id="deck-title">Deck layout</h3><span>Top view</span></header>
+    <svg class="dv-map" viewBox="0 0 504.31 391" role="group" aria-labelledby="dv-title dv-desc">
+      <title id="dv-title">Deck layout in millimetres</title><desc id="dv-desc">The gantry working area and 13 labware groups, shown at their configured XY coordinates. Diamonds mark protocol targets.</desc>
+      <rect class="dv-envelope" x="45" y="27" width="434.31" height="326"/>
+    <g class="dv-grid" aria-hidden="true"><path d="M46.08 353V27"/><text x="46.08" y="369" text-anchor="middle">-400</text><path d="M154.39 353V27"/><text x="154.39" y="369" text-anchor="middle">-300</text><path d="M262.69 353V27"/><text x="262.69" y="369" text-anchor="middle">-200</text><path d="M371 353V27"/><text x="371" y="369" text-anchor="middle">-100</text><path d="M479.31 353V27"/><text x="479.31" y="369" text-anchor="middle">0</text><path d="M45 351.92H479.31"/><text x="38" y="355.92" text-anchor="end">-300</text><path d="M45 243.61H479.31"/><text x="38" y="247.61" text-anchor="end">-200</text><path d="M45 135.31H479.31"/><text x="38" y="139.31" text-anchor="end">-100</text><path d="M45 27H479.31"/><text x="38" y="31" text-anchor="end">0</text>
+    <text x="262.15" y="390" text-anchor="middle">X (mm)</text>
+    <text x="8" y="17">Y (mm)</text></g><g class="dv-item dv-vial" data-dv-item="0" tabindex="0" role="button" aria-label="Inspect E1 · process vial"><title>E1 · process vial</title>
+    <circle cx="88.32" cy="325.71" r="4.7"><title>location · X -361 mm · Y -275.8 mm</title></circle><text x="96.32" y="329.71" text-anchor="start">E1</text></g><g class="dv-item dv-plate" data-dv-item="1" tabindex="0" role="button" aria-label="Inspect ITO-PAMA plate"><title>ITO-PAMA plate</title>
+    <rect class="dv-group" x="56.7" y="226.72" width="40.49" height="56.74" rx="3"/><circle cx="93.2" cy="230.72" r="2.7"><title>A1 · X -356.5 mm · Y -188.1 mm</title></circle><circle cx="93.2" cy="246.97" r="2.7"><title>A2 · X -356.5 mm · Y -203.1 mm</title></circle><circle cx="93.2" cy="263.21" r="2.7"><title>A3 · X -356.5 mm · Y -218.1 mm</title></circle><circle cx="93.2" cy="279.46" r="2.7"><title>A4 · X -356.5 mm · Y -233.1 mm</title></circle><circle cx="76.95" cy="230.72" r="2.7"><title>B1 · X -371.5 mm · Y -188.1 mm</title></circle><circle cx="76.95" cy="246.97" r="2.7"><title>B2 · X -371.5 mm · Y -203.1 mm</title></circle><circle cx="76.95" cy="263.21" r="2.7"><title>B3 · X -371.5 mm · Y -218.1 mm</title></circle><circle cx="76.95" cy="279.46" r="2.7"><title>B4 · X -371.5 mm · Y -233.1 mm</title></circle><circle cx="60.7" cy="230.72" r="2.7"><title>C1 · X -386.5 mm · Y -188.1 mm</title></circle><circle cx="60.7" cy="246.97" r="2.7"><title>C2 · X -386.5 mm · Y -203.1 mm</title></circle><circle cx="60.7" cy="263.21" r="2.7"><title>C3 · X -386.5 mm · Y -218.1 mm</title></circle><circle cx="60.7" cy="279.46" r="2.7"><title>C4 · X -386.5 mm · Y -233.1 mm</title></circle><text x="76.95" y="221.72" text-anchor="middle">ITO-PAMA plate</text></g><g class="dv-item dv-vial" data-dv-item="2" tabindex="0" role="button" aria-label="Inspect S1 · stock vial"><title>S1 · stock vial</title>
+    <circle cx="335.26" cy="34.58" r="4.7"><title>location · X -133 mm · Y -7 mm</title></circle><text x="343.26" y="38.58" text-anchor="start">S1</text></g><g class="dv-item dv-vial" data-dv-item="3" tabindex="0" role="button" aria-label="Inspect S2 · stock vial"><title>S2 · stock vial</title>
+    <circle cx="335.26" cy="70.32" r="4.7"><title>location · X -133 mm · Y -40 mm</title></circle><text x="343.26" y="74.32" text-anchor="start">S2</text></g><g class="dv-item dv-vial" data-dv-item="4" tabindex="0" role="button" aria-label="Inspect S3 · stock vial"><title>S3 · stock vial</title>
+    <circle cx="335.26" cy="106.06" r="4.7"><title>location · X -133 mm · Y -73 mm</title></circle><text x="343.26" y="110.06" text-anchor="start">S3</text></g><g class="dv-item dv-vial" data-dv-item="5" tabindex="0" role="button" aria-label="Inspect S4 · stock vial"><title>S4 · stock vial</title>
+    <circle cx="335.26" cy="141.8" r="4.7"><title>location · X -133 mm · Y -106 mm</title></circle><text x="343.26" y="145.8" text-anchor="start">S4</text></g><g class="dv-item dv-vial" data-dv-item="6" tabindex="0" role="button" aria-label="Inspect S5 · stock vial"><title>S5 · stock vial</title>
+    <circle cx="335.26" cy="177.54" r="4.7"><title>location · X -133 mm · Y -139 mm</title></circle><text x="343.26" y="181.54" text-anchor="start">S5</text></g><g class="dv-item dv-vial" data-dv-item="7" tabindex="0" role="button" aria-label="Inspect S6 · stock vial"><title>S6 · stock vial</title>
+    <circle cx="335.26" cy="213.29" r="4.7"><title>location · X -133 mm · Y -172 mm</title></circle><text x="343.26" y="217.29" text-anchor="start">S6</text></g><g class="dv-item dv-disposal" data-dv-item="8" tabindex="0" role="button" aria-label="Inspect Tip disposal"><title>Tip disposal</title>
+    <circle cx="275.69" cy="225.63" r="4.7"><title>discard · X -188 mm · Y -183.4 mm</title></circle><text x="283.69" y="229.63" text-anchor="start">Tip disposal</text></g><g class="dv-item dv-tips" data-dv-item="9" tabindex="0" role="button" aria-label="Inspect Tip rack"><title>Tip rack</title>
+    <rect class="dv-group" x="217.54" y="36.43" width="17.75" height="115.22" rx="3"/><circle cx="231.29" cy="40.43" r="2.7"><title>A1 · X -229 mm · Y -12.4 mm</title></circle><circle cx="231.29" cy="50.18" r="2.7"><title>A2 · X -229 mm · Y -21.4 mm</title></circle><circle cx="231.29" cy="59.92" r="2.7"><title>A3 · X -229 mm · Y -30.4 mm</title></circle><circle cx="231.29" cy="69.67" r="2.7"><title>A4 · X -229 mm · Y -39.4 mm</title></circle><circle cx="231.29" cy="79.42" r="2.7"><title>A5 · X -229 mm · Y -48.4 mm</title></circle><circle cx="231.29" cy="89.17" r="2.7"><title>A6 · X -229 mm · Y -57.4 mm</title></circle><circle cx="231.29" cy="98.91" r="2.7"><title>A7 · X -229 mm · Y -66.4 mm</title></circle><circle cx="231.29" cy="108.66" r="2.7"><title>A8 · X -229 mm · Y -75.4 mm</title></circle><circle cx="231.29" cy="118.41" r="2.7"><title>A9 · X -229 mm · Y -84.4 mm</title></circle><circle cx="231.29" cy="128.16" r="2.7"><title>A10 · X -229 mm · Y -93.4 mm</title></circle><circle cx="231.29" cy="137.9" r="2.7"><title>A11 · X -229 mm · Y -102.4 mm</title></circle><circle cx="231.29" cy="147.65" r="2.7"><title>A12 · X -229 mm · Y -111.4 mm</title></circle><circle cx="221.54" cy="40.43" r="2.7"><title>B1 · X -238 mm · Y -12.4 mm</title></circle><circle cx="221.54" cy="50.18" r="2.7"><title>B2 · X -238 mm · Y -21.4 mm</title></circle><circle cx="221.54" cy="59.92" r="2.7"><title>B3 · X -238 mm · Y -30.4 mm</title></circle><circle cx="221.54" cy="69.67" r="2.7"><title>B4 · X -238 mm · Y -39.4 mm</title></circle><circle cx="221.54" cy="79.42" r="2.7"><title>B5 · X -238 mm · Y -48.4 mm</title></circle><circle cx="221.54" cy="89.17" r="2.7"><title>B6 · X -238 mm · Y -57.4 mm</title></circle><circle cx="221.54" cy="98.91" r="2.7"><title>B7 · X -238 mm · Y -66.4 mm</title></circle><circle cx="221.54" cy="108.66" r="2.7"><title>B8 · X -238 mm · Y -75.4 mm</title></circle><circle cx="221.54" cy="118.41" r="2.7"><title>B9 · X -238 mm · Y -84.4 mm</title></circle><circle cx="221.54" cy="128.16" r="2.7"><title>B10 · X -238 mm · Y -93.4 mm</title></circle><circle cx="221.54" cy="137.9" r="2.7"><title>B11 · X -238 mm · Y -102.4 mm</title></circle><circle cx="221.54" cy="147.65" r="2.7"><title>B12 · X -238 mm · Y -111.4 mm</title></circle><text x="226.41" y="31.43" text-anchor="middle">Tip rack</text></g><g class="dv-item dv-vial" data-dv-item="10" tabindex="0" role="button" aria-label="Inspect W1 · waste vial"><title>W1 · waste vial</title>
+    <circle cx="335.26" cy="249.03" r="4.7"><title>location · X -133 mm · Y -205 mm</title></circle><text x="343.26" y="253.03" text-anchor="start">W1</text></g><g class="dv-item dv-vial" data-dv-item="11" tabindex="0" role="button" aria-label="Inspect W2 · waste vial"><title>W2 · waste vial</title>
+    <circle cx="335.26" cy="284.77" r="4.7"><title>location · X -133 mm · Y -238 mm</title></circle><text x="343.26" y="288.77" text-anchor="start">W2</text></g><g class="dv-item dv-vial" data-dv-item="12" tabindex="0" role="button" aria-label="Inspect W3 · waste vial"><title>W3 · waste vial</title>
+    <circle cx="335.26" cy="320.51" r="4.7"><title>location · X -133 mm · Y -271 mm</title></circle><text x="343.26" y="324.51" text-anchor="start">W3</text></g>
+      <g class="dv-marks"><path class="dv-mark" data-dv-target="0" d="M93.2 226.72l4 4-4 4-4-4z"><title>ito_pama_plate.A1</title></path><path class="dv-mark" data-dv-target="1" d="M60.7 275.46l4 4-4 4-4-4z"><title>ito_pama_plate.C4</title></path><path class="dv-mark" data-dv-target="2" d="M231.29 36.43l4 4-4 4-4-4z"><title>tip_rack.A1</title></path><path class="dv-mark" data-dv-target="3" d="M221.54 143.65l4 4-4 4-4-4z"><title>tip_rack.B12</title></path><path class="dv-mark" data-dv-target="4" d="M335.26 30.58l4 4-4 4-4-4z"><title>s1</title></path><path class="dv-mark" data-dv-target="5" d="M335.26 66.32l4 4-4 4-4-4z"><title>s2</title></path><path class="dv-mark" data-dv-target="6" d="M335.26 102.06l4 4-4 4-4-4z"><title>s3</title></path><path class="dv-mark" data-dv-target="7" d="M335.26 137.8l4 4-4 4-4-4z"><title>s4</title></path><path class="dv-mark" data-dv-target="8" d="M335.26 173.54l4 4-4 4-4-4z"><title>s5</title></path><path class="dv-mark" data-dv-target="9" d="M335.26 209.29l4 4-4 4-4-4z"><title>s6</title></path><path class="dv-mark" data-dv-target="10" d="M335.26 245.03l4 4-4 4-4-4z"><title>w1</title></path><path class="dv-mark" data-dv-target="11" d="M335.26 280.77l4 4-4 4-4-4z"><title>w2</title></path><path class="dv-mark" data-dv-target="12" d="M335.26 316.51l4 4-4 4-4-4z"><title>w3</title></path><path class="dv-mark" data-dv-target="13" d="M88.32 321.71l4 4-4 4-4-4z"><title>e1</title></path><path class="dv-mark" data-dv-target="14" d="M275.69 221.63l4 4-4 4-4-4z"><title>tip_disposal.discard</title></path></g><circle class="dv-focus" r="9" visibility="hidden"/>
+    </svg>
+    <div class="dv-key"><span><i class="dv-labware-key"></i>Labware position</span><span><i class="dv-target-key"></i>Protocol target</span></div>
+    <div class="dv-inspector"><label for="dv-select">Inspect</label><select id="dv-select"><option value="">Entire deck</option>
+<optgroup label="Labware"><option value="item-0" data-count="1">E1 · process vial</option><option value="item-1" data-count="12">ITO-PAMA plate</option><option value="item-2" data-count="1">S1 · stock vial</option><option value="item-3" data-count="1">S2 · stock vial</option><option value="item-4" data-count="1">S3 · stock vial</option><option value="item-5" data-count="1">S4 · stock vial</option><option value="item-6" data-count="1">S5 · stock vial</option><option value="item-7" data-count="1">S6 · stock vial</option><option value="item-8" data-count="1">Tip disposal</option><option value="item-9" data-count="24">Tip rack</option><option value="item-10" data-count="1">W1 · waste vial</option><option value="item-11" data-count="1">W2 · waste vial</option><option value="item-12" data-count="1">W3 · waste vial</option></optgroup>
+    <optgroup label="Protocol targets"><option value="target-0" data-cx="93.2" data-cy="230.72" data-x="-356.5" data-y="-188.1">1. Move · ito_pama_plate.A1</option><option value="target-1" data-cx="60.7" data-cy="279.46" data-x="-386.5" data-y="-233.1">2. Move · ito_pama_plate.C4</option><option value="target-2" data-cx="231.29" data-cy="40.43" data-x="-229" data-y="-12.4">3. Move · tip_rack.A1</option><option value="target-3" data-cx="221.54" data-cy="147.65" data-x="-238" data-y="-111.4">4. Move · tip_rack.B12</option><option value="target-4" data-cx="335.26" data-cy="34.58" data-x="-133" data-y="-7">5. Move · s1</option><option value="target-5" data-cx="335.26" data-cy="70.32" data-x="-133" data-y="-40">6. Move · s2</option><option value="target-6" data-cx="335.26" data-cy="106.06" data-x="-133" data-y="-73">7. Move · s3</option><option value="target-7" data-cx="335.26" data-cy="141.8" data-x="-133" data-y="-106">8. Move · s4</option><option value="target-8" data-cx="335.26" data-cy="177.54" data-x="-133" data-y="-139">9. Move · s5</option><option value="target-9" data-cx="335.26" data-cy="213.29" data-x="-133" data-y="-172">10. Move · s6</option><option value="target-10" data-cx="335.26" data-cy="249.03" data-x="-133" data-y="-205">11. Move · w1</option><option value="target-11" data-cx="335.26" data-cy="284.77" data-x="-133" data-y="-238">12. Move · w2</option><option value="target-12" data-cx="335.26" data-cy="320.51" data-x="-133" data-y="-271">13. Move · w3</option><option value="target-13" data-cx="88.32" data-cy="325.71" data-x="-361" data-y="-275.8">14. Move · e1</option><option value="target-14" data-cx="275.69" data-cy="225.63" data-x="-188" data-y="-183.4">15. Move · tip_disposal.discard</option></optgroup></select></div>
+    <output for="dv-select" class="dv-readout" aria-live="polite"></output>
+    <p class="dv-note">The tour visits imported PANDA coordinates with the zero-offset camera mount.</p></section></div>
+    </div>
+  </section>
+    <div class="detail-grid"><article class="method"><h2>Method</h2><div class="check-status"><span id="stage-progress" role="status">0 of 3 stages checked</span><button id="clear-progress" hidden>Reset checklist</button></div><ol><li><div class="stage-num">01</div><div><h3>Home</h3><p>Home at the start of the tour.</p></div><input type="checkbox" data-stage="0" aria-label="Mark Home as checked"></li><li><div class="stage-num">02</div><div><h3>Visit targets</h3><p>Hover at plate, tip-rack, stock, waste, electrode, and tip-disposal positions at the configured safe Z.</p></div><input type="checkbox" data-stage="1" aria-label="Mark Visit targets as checked"></li><li><div class="stage-num">03</div><div><h3>Return home</h3><p>Home again after the final target.</p></div><input type="checkbox" data-stage="2" aria-label="Mark Return home as checked"></li></ol>
+    <h2>Validation notes</h2><p>Dry positional tour. Check calibration, clearance, and emergency-stop readiness locally.</p></article>
+    <aside class="setup"><h2>Equipment</h2><ul class="plain"><li>CubXL/PANDA gantry</li><li>Camera reference mount</li></ul><h2>Materials</h2><ul class="plain"><li>Configured deck targets</li></ul><h2>Source</h2><p><a href="https://github.com/Ursa-Laboratories/CubOS/blob/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/position_tour.yaml">View revision <code>6e5cffe</code></a></p><p><a href="https://github.com/Ursa-Laboratories/CubOS/commits/6e5cffe49e32639c3cb2b8c0499521d9fc3af2b6/packages/core/configs/protocol/panda/position_tour.yaml">Version history</a></p></aside></div></main><footer class="foot"><div class="shell foot-inner"><a href="https://www.ursalabs.ai/">Ursa Labs</a>
+    <a href="https://github.com/Ursa-Laboratories/CubOS_Protocol_Library">Protocol library on GitHub</a><a href="../../files/CUBOS-LICENSE.txt">MIT license notice</a>
+    <a href="../../contribute/">Contribute a protocol</a></div></footer></body></html>
