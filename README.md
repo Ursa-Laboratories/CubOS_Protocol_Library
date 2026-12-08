@@ -4,9 +4,13 @@ This repository publishes the CUB protocol library at [protocols.ursalabs.ai](ht
 
 ## Review a contribution
 
-The contribution editor keeps drafts on the contributor's device. The contributor chooses whether to open a public GitHub issue and share their method with maintainers.
+Use the [contribution editor](https://protocols.ursalabs.ai/contribute/) to prepare a file for a pull request. The editor saves drafts on your device. Paste the prepared file into GitHub, commit to a new branch or fork, and open a pull request against `main`.
 
-For an accepted method, publish the reviewed YAML in its source repository. Copy that exact revision into files/ with its license notice. Add its title, stable slug, category, equipment, materials, method stages, validation notes and pinned source URL to data/catalog.js. Keep offline fixtures explicitly identified. The revision date is the source snapshot date.
+The pull request contains the method and YAML in one file under [contributions/](contributions/). CI builds the catalog and checks the contributed YAML syntax. Review the method, source, attribution and validation notes before merging. A merge publishes the catalog entry, method page and downloadable YAML automatically.
+
+## Maintain the pinned CubOS examples
+
+For an example sourced from CubOS, copy its exact revision into files/ with its license notice. Add its title, stable slug, category, equipment, materials, method stages, validation notes and pinned source URL to data/catalog.js. Keep offline fixtures explicitly identified. The revision date is the source snapshot date.
 
 For each protocol, record the paired gantry and deck paths in data/setups.json and copy the exact files under files/setup/ with their paths relative to packages/core. Add the initial fluid inventory for examples that require it. Include a short note if the layout uses estimated, simulated or imported coordinates.
 
