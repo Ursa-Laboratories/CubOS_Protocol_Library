@@ -1,6 +1,6 @@
 # CUB protocol library
 
-This standalone repository publishes the CUB protocol library at [protocols.ursalabs.ai](https://protocols.ursalabs.ai/). Production is built from `main`; keep the generated pages in the repository in sync with the source data.
+This repository publishes the CUB protocol library at [protocols.ursalabs.ai](https://protocols.ursalabs.ai/). Download the protocol YAML from [files/](files/) or open a protocol on the site to see its setup and deck map.
 
 ## Review a contribution
 
@@ -25,4 +25,8 @@ node build.mjs
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/ to review your changes. Include the generated library index, method pages and sitemap in the commit. The production build is the contents of this repository and is released from `main`.
+Open http://127.0.0.1:8000/ to review your changes. Include the generated library index, method pages and sitemap in your pull request.
+
+## Publishing
+
+Each push to `main` runs `node build.mjs --publish` and publishes the generated `dist/` directory to GitHub Pages. Pull requests run the same build. The existing Vercel project `ursa-cub-protocols` forwards the public domain to this repository's Pages site. Only changes to [the domain routes](hosting/vercel.json) require a Vercel deployment from `hosting/`.

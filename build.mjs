@@ -16,6 +16,19 @@ const setupViews = loadSetupViews(
   protocols,
   process.argv.includes("--refresh-decks"),
 );
+const publish = process.argv.includes("--publish");
+const output = publish ? path.join(dir, "dist") : dir;
+if (publish) {
+  fs.rmSync(output, { recursive: true, force: true });
+  fs.mkdirSync(path.join(output, "data"), { recursive: true });
+  const assets = [
+    "app.js", "assets", "contribute", "data/catalog.js", "deck-view.css",
+    "deck-view.js", "files", "library.css", "robots.txt",
+  ];
+  for (const asset of assets) {
+    fs.cpSync(path.join(dir, asset), path.join(output, asset), { recursive: true });
+  }
+}
 const escape = (value) =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -107,7 +120,7 @@ const library = `<main id="main"><section class="hero"><div class="shell hero-in
     <label class="sort">Sort <select id="sort"><option value="featured">Featured</option><option value="az">Title A–Z</option><option value="newest">Newest source</option></select></label></div><ul class="records">${protocols.map(row).join("")}</ul>
     <div id="empty" hidden><h3>No matching protocols</h3><p>Try another search or reset your filters.</p><button id="reset" class="btn secondary">Reset filters</button></div></section></div></div></main>`;
 fs.writeFileSync(
-  path.join(dir, "index.html"),
+  path.join(output, "index.html"),
   page({
     title: "CUB protocol library · Ursa Labs",
     summary:
@@ -128,7 +141,7 @@ for (const protocol of protocols) {
   )
     throw Error(`Invalid catalog record: ${protocol.slug}`);
   seen.add(protocol.slug);
-  const details = path.join(dir, "p", protocol.slug);
+  const details = path.join(output, "p", protocol.slug);
   fs.mkdirSync(details, { recursive: true });
   const history = protocol.source.replace("/blob/", "/commits/");
   const url = `../../${protocol.file}`;
@@ -165,6 +178,6 @@ const urls = [
   .map((url) => `<url><loc>${domain}${url}</loc></url>`)
   .join("");
 fs.writeFileSync(
-  path.join(dir, "sitemap.xml"),
+  path.join(output, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`,
 );

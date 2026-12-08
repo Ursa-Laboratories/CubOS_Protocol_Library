@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/", "destination": "https://ursa-laboratories.github.io/CubOS_Protocol_Library/index.html" },
+    { "source": "/p/:slug/", "destination": "https://ursa-laboratories.github.io/CubOS_Protocol_Library/p/:slug/index.html" },
+    { "source": "/contribute/", "destination": "https://ursa-laboratories.github.io/CubOS_Protocol_Library/contribute/index.html" },
+    { "source": "/:path*", "destination": "https://ursa-laboratories.github.io/CubOS_Protocol_Library/:path*" }
+  ]
+}
