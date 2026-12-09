@@ -1,0 +1,2153 @@
+protocol:
+- pick_up_tip:
+    position: tips.A1
+- transfer:
+    source: 10_vial_holder.A5
+    destination: 10_vial_holder.A2
+    volume_ul: 987.8
+    speed: 50
+    source_height: -40
+    destination_height: 0
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: 10_vial_holder.A3
+    volume_ul: 929.8
+    speed: 50
+    source_height: -40
+    destination_height: 0
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: 10_vial_holder.A3
+    volume_ul: 645.2
+    speed: 50
+    source_height: -40
+    destination_height: 0
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: 10_vial_holder.A4
+    volume_ul: 1272.4
+    speed: 50
+    source_height: -40
+    destination_height: 0
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: 10_vial_holder.A4
+    volume_ul: 302.6
+    speed: 50
+    source_height: -40
+    destination_height: 0
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: 10_vial_holder.B3
+    volume_ul: 1575
+    speed: 50
+    source_height: -40
+    destination_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.A2
+- transfer:
+    source: 10_vial_holder.A1
+    destination: 10_vial_holder.A2
+    volume_ul: 762.2
+    speed: 50
+    source_height: -40
+    destination_height: 0
+    travel_clearance: 3
+- mix:
+    position: 10_vial_holder.A2
+    volume_ul: 120
+    cycles: 20
+    speed: 50
+    height: -40
+    blowout_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.A3
+- transfer:
+    source: 10_vial_holder.A2
+    destination: 10_vial_holder.A3
+    volume_ul: 175
+    speed: 50
+    source_height: -40
+    destination_height: 0
+    travel_clearance: 3
+- mix:
+    position: 10_vial_holder.A3
+    volume_ul: 120
+    cycles: 20
+    speed: 50
+    height: -40
+    blowout_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.A4
+- transfer:
+    source: 10_vial_holder.A3
+    destination: 10_vial_holder.A4
+    volume_ul: 175
+    speed: 50
+    source_height: -40
+    destination_height: 0
+    travel_clearance: 3
+- mix:
+    position: 10_vial_holder.A4
+    volume_ul: 120
+    cycles: 20
+    speed: 50
+    height: -40
+    blowout_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.A5
+- transfer:
+    source: 10_vial_holder.A4
+    destination: 10_vial_holder.B3
+    volume_ul: 175
+    speed: 50
+    source_height: -40
+    destination_height: 0
+    travel_clearance: 3
+- mix:
+    position: 10_vial_holder.B3
+    volume_ul: 120
+    cycles: 20
+    speed: 50
+    height: -40
+    blowout_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.A6
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A11
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A12
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.B11
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.B12
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.C11
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.C12
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.D11
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.D12
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.E11
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.E12
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.F11
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.F12
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.G11
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.G12
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.H11
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.H12
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A2
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A3
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A4
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A5
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A6
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A7
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A8
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A9
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.A10
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.B2
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.B3
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.B4
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.A5
+    destination: plate.B5
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.B6
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.B7
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.B8
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.B9
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.B10
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.C2
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.C3
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.C4
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.C5
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.C6
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.C7
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.C8
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.C9
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.C10
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.D2
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.D3
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.D4
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.D5
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.D6
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.D7
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.D8
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.D9
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.D10
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.E2
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.E3
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.E4
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.E5
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.E6
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B4
+    destination: plate.E7
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.E8
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.E9
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.E10
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.F2
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.F3
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.F4
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.F5
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.F6
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.F7
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.F8
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.F9
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.F10
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.G2
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.G3
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.G4
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.G5
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.G6
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.G7
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.G8
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.G9
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.G10
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.H2
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.H3
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.H4
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.H5
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.H6
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.H7
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.H8
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.H9
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: 10_vial_holder.B5
+    destination: plate.H10
+    volume_ul: 40
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.A7
+- transfer:
+    source: 10_vial_holder.A2
+    destination: plate.A1
+    volume_ul: 200
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: plate.A1
+    destination: plate.A2
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.A2
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.A2
+    destination: plate.A3
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.A3
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.A3
+    destination: plate.A4
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.A4
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.A4
+    destination: plate.A5
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.A5
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.A5
+    destination: plate.A6
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.A6
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.A6
+    destination: plate.A7
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.A7
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.A7
+    destination: plate.A8
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.A8
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.A8
+    destination: plate.A9
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.A9
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.A9
+    destination: plate.A10
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.A10
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.A10
+    destination: waste
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.A8
+- transfer:
+    source: 10_vial_holder.A2
+    destination: plate.B1
+    volume_ul: 200
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: plate.B1
+    destination: plate.B2
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.B2
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.B2
+    destination: plate.B3
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.B3
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.B3
+    destination: plate.B4
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.B4
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.B4
+    destination: plate.B5
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.B5
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.B5
+    destination: plate.B6
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.B6
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.B6
+    destination: plate.B7
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.B7
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.B7
+    destination: plate.B8
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.B8
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.B8
+    destination: plate.B9
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.B9
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.B9
+    destination: plate.B10
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.B10
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.B10
+    destination: waste
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.A9
+- transfer:
+    source: 10_vial_holder.A3
+    destination: plate.C1
+    volume_ul: 200
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: plate.C1
+    destination: plate.C2
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.C2
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.C2
+    destination: plate.C3
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.C3
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.C3
+    destination: plate.C4
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.C4
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.C4
+    destination: plate.C5
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.C5
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.C5
+    destination: plate.C6
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.C6
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.C6
+    destination: plate.C7
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.C7
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.C7
+    destination: plate.C8
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.C8
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.C8
+    destination: plate.C9
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.C9
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.C9
+    destination: plate.C10
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.C10
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.C10
+    destination: waste
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.A10
+- transfer:
+    source: 10_vial_holder.A3
+    destination: plate.D1
+    volume_ul: 200
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: plate.D1
+    destination: plate.D2
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.D2
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.D2
+    destination: plate.D3
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.D3
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.D3
+    destination: plate.D4
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.D4
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.D4
+    destination: plate.D5
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.D5
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.D5
+    destination: plate.D6
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.D6
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.D6
+    destination: plate.D7
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.D7
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.D7
+    destination: plate.D8
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.D8
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.D8
+    destination: plate.D9
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.D9
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.D9
+    destination: plate.D10
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.D10
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.D10
+    destination: waste
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.A11
+- transfer:
+    source: 10_vial_holder.A4
+    destination: plate.E1
+    volume_ul: 200
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: plate.E1
+    destination: plate.E2
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.E2
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.E2
+    destination: plate.E3
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.E3
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.E3
+    destination: plate.E4
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.E4
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.E4
+    destination: plate.E5
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.E5
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.E5
+    destination: plate.E6
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.E6
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.E6
+    destination: plate.E7
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.E7
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.E7
+    destination: plate.E8
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.E8
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.E8
+    destination: plate.E9
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.E9
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.E9
+    destination: plate.E10
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.E10
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.E10
+    destination: waste
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.B1
+- transfer:
+    source: 10_vial_holder.A4
+    destination: plate.F1
+    volume_ul: 200
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: plate.F1
+    destination: plate.F2
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.F2
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.F2
+    destination: plate.F3
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.F3
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.F3
+    destination: plate.F4
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.F4
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.F4
+    destination: plate.F5
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.F5
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.F5
+    destination: plate.F6
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.F6
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.F6
+    destination: plate.F7
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.F7
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.F7
+    destination: plate.F8
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.F8
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.F8
+    destination: plate.F9
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.F9
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.F9
+    destination: plate.F10
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.F10
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.F10
+    destination: waste
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.B2
+- transfer:
+    source: 10_vial_holder.B3
+    destination: plate.G1
+    volume_ul: 200
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: plate.G1
+    destination: plate.G2
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.G2
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.G2
+    destination: plate.G3
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.G3
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.G3
+    destination: plate.G4
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.G4
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.G4
+    destination: plate.G5
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.G5
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.G5
+    destination: plate.G6
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.G6
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.G6
+    destination: plate.G7
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.G7
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.G7
+    destination: plate.G8
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.G8
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.G8
+    destination: plate.G9
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.G9
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.G9
+    destination: plate.G10
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.G10
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.G10
+    destination: waste
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
+- pick_up_tip:
+    position: tips.B3
+- transfer:
+    source: 10_vial_holder.B3
+    destination: plate.H1
+    volume_ul: 200
+    speed: 50
+    source_height: -40
+    destination_height: -5
+    travel_clearance: 3
+- transfer:
+    source: plate.H1
+    destination: plate.H2
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.H2
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.H2
+    destination: plate.H3
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.H3
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.H3
+    destination: plate.H4
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.H4
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.H4
+    destination: plate.H5
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.H5
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.H5
+    destination: plate.H6
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.H6
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.H6
+    destination: plate.H7
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.H7
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.H7
+    destination: plate.H8
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.H8
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.H8
+    destination: plate.H9
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.H9
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.H9
+    destination: plate.H10
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: -5
+    travel_clearance: 3
+- mix:
+    position: plate.H10
+    volume_ul: 100
+    cycles: 5
+    speed: 50
+    height: -10
+    blowout_height: 0
+    travel_clearance: 3
+- transfer:
+    source: plate.H10
+    destination: waste
+    volume_ul: 160
+    speed: 50
+    source_height: -10
+    destination_height: 0
+    travel_clearance: 3
+- drop_tip:
+    position: waste
